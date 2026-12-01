@@ -184,7 +184,10 @@
 | 🌐‍🎧 | **Radio Record «Record»** | `https://radiorecord.hostingradio.ru/rr_main96.aacp` | `HOUSE`, `POP` |
 | 🌐‍🎧 | **Radio Record «Russian Mix»** | `https://radiorecord.hostingradio.ru/rus96.aacp` | `POP`, `RUSSIAN` |
 | 🌐‍🎧 | **Radio Record «Хиты всех времен»** | `https://radiorecord.hostingradio.ru/alltimers96.aacp` | `HOUSE`, `OLDSCHOOL`, `POP`, `Эпохи` |
+| 🌐‍🎧 | **Radio Record «Christmas Chill»** | `https://radiorecord.hostingradio.ru/christmaschill96.aacp` | `CHILL`, `Сон`, `Новый год` |
 | 🌐‍🎧 | **Radio Record «Супердискотека 90-х»** | `https://radiorecord.hostingradio.ru/sd9096.aacp` | `OLDSCHOOL`, `POP`, `RUSSIAN`, `Эпохи` |
+| 🌐‍🎧 | **Radio Record «Christmas»** | `https://radiorecord.hostingradio.ru/christmas96.aacp` | `OLDSCHOOL`, `POP`, `RUSSIAN`, `Новый год` |
+| 🌐‍🎧 | **Radio Record «Русская Зима»** | `https://radiorecord.hostingradio.ru/ruszima96.aacp` | `RUSSIAN`, `Новый год` |
 | 🌐‍🎧 | **Radio Record «Russian Hits»** | `https://radiorecord.hostingradio.ru/russianhits96.aacp` | `POP`, `RUSSIAN` |
 | 🌐‍🎧 | **Radio Record «Колбасный Цех»** | `https://radiorecord.hostingradio.ru/pump96.aacp` | `OLDSCHOOL` |
 | 🌐‍🎧 | **Radio Record «Festivals»** | `https://radiorecord.hostingradio.ru/livedjsets96.aacp` | `HOUSE`, `TECHNO`, `TRANCE` |
@@ -295,7 +298,4 @@
 | 🌐‍🎧 | **Radio Record «2-step»** | `https://radiorecord.hostingradio.ru/2step96.aacp` | `BASS`, `BREAKS`, `OLDSCHOOL` |
 | 🌐‍🎧 | **Radio Record «Complextro»** | `https://radiorecord.hostingradio.ru/complextro96.aacp` | `BASS`, `HOUSE`, `HARD` |
 | 🌐‍🎧 | **Radio Record «Groove/Tribal»** | `https://radiorecord.hostingradio.ru/groovetribal96.aacp` | `HOUSE` |
-| 🌐‍🎧 | **Radio Record «Christmas Chill»** | `https://radiorecord.hostingradio.ru/christmaschill96.aacp` | `CHILL`, `Сон`, `Новый год` |
-| 🌐‍🎧 | **Radio Record «Christmas»** | `https://radiorecord.hostingradio.ru/christmas96.aacp` | `OLDSCHOOL`, `POP`, `RUSSIAN`, `Новый год` |
-| 🌐‍🎧 | **Radio Record «Русская Зима»** | `https://radiorecord.hostingradio.ru/ruszima96.aacp` | `RUSSIAN`, `Новый год` |
 <!--EndStations-->

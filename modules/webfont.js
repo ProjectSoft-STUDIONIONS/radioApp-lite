@@ -8,7 +8,7 @@ module.exports = function(options) {
 	return new Promise((resolve, reject) => {
 		opions = Object.assign({
 			dest: "temp/fonts",
-			fontName: "webwont",
+			fontName: "webfont",
 			formats: ["ttf"],
 			template: "./",
 			templateFontName: "webfont",

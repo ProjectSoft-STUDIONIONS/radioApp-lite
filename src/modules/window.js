@@ -14,6 +14,7 @@ const SOURCE_FILE = path.normalize(path.join(nw.__dirname, 'radio', 'data.json')
 const { translit, tagTranslit } = require('./translit.js');
 const butterchurn = require('butterchurn').default;
 const EventEmitter = require('node:events');
+const os = require('os');
 
 // Шаблон ошибки сервера.
 const errorTpl = (obj) => {
@@ -1890,8 +1891,9 @@ class App extends EventDispatcher {
 	}
 	// Отправка сообщения для отображения.
 	spawnNotification(data) {
+		const _this = this;
 		const {icon, favicon, id, name, title} = data;
-		this.window.navigator.mediaSession.metadata = new this.window.MediaMetadata({
+		_this.window.navigator.mediaSession.metadata = new _this.window.MediaMetadata({
 			title: name,
 			artist: title,
 			album: "",
@@ -1903,20 +1905,73 @@ class App extends EventDispatcher {
 				}
 			]
 		});
-		this.vizualizer && this.vizualizer.launchSongTitleAnim(`${title}`);
+		_this.vizualizer && _this.vizualizer.launchSongTitleAnim(`${title}`);
 		const iconPath = path.join(DATA_DIR, `${id}.png`);
 		const imagePath = path.join(DATA_DIR, `${id}_big.png`);
 		try {
-			dataStations.notify && toastNotify({
-				station: name,
-				track: title,
-				iconPath: iconPath,
-				imagePath: imagePath,
-				appName: locale.get("appName") + " Light"
-			});
+			// Сборка ведётся только под платформу win32
+			if(os.platform() == 'win32') {
+				// Определить систему windows
+				// Если меньше 10-ой версии toast нет.
+				// Нужно вывести стандартный chrome toast
+				let winVersion = parseInt(os.release().split('.')[0]);
+				if(winVersion >= 10) {
+					// Выводим toast
+					dataStations.notify && toastNotify({
+						station: name,
+						track: title,
+						iconPath: iconPath,
+						imagePath: imagePath,
+						appName: locale.get("appName") + " Light"
+					}).catch(e => {
+						_this.console.error(e);
+					});
+				} else {
+					// Выводим chrome.notifications
+					if(dataStations.notify) {
+						chrome.notifications.getPermissionLevel(
+							e => {
+								(e == 'granted') && (
+									_this.spawnNotificationClose(),
+									chrome.notifications.create('your-radio-webkit', {
+										type: "image",
+										title: name,
+										message: title,
+										iconUrl: favicon,
+										imageUrl: imagePath
+									}, () => {})
+								);
+							}
+						);
+					} 
+				}
+			}
 		} catch(e){
-			this.console.error(e);
+			_this.console.error(e);
 		}
+	}
+	/*
+	// Вывод оповещения браузера
+	spawnNotification(body, icon, title) {
+		var options = {
+			body: body,
+			icon: icon
+		}
+		spawnNotificationClose();
+		var opt = {
+			type: "image",
+			title: body,
+			message: title,
+			iconUrl: 'favicon.png',
+			imageUrl: icon
+		};
+		notify && chrome.notifications.create('your-radio-webkit', opt, function(){});
+	}
+	*/
+	spawnNotificationClose() {
+		chrome.notifications.clear(
+			'your-radio-webkit'
+		);
 	}
 	// Прокрутка к элементу.
 	scrollToEl(el) {

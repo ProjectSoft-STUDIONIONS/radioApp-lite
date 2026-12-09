@@ -67,7 +67,7 @@ const start = (options) => {
 					hash: uniqid(),
 					target: target
 				});
-				fs.writeFileSync(data.dest, html + "\n");
+				fs.writeFileSync(data.dest, html);
 			} catch(e) {
 				reject(e);
 			}

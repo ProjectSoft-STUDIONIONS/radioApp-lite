@@ -15,7 +15,12 @@ const { translit, tagTranslit } = require('./translit.js');
 const butterchurn = require('butterchurn').default;
 const EventEmitter = require('node:events');
 const os = require('os');
-
+/**
+ * Свои пресеты
+ */
+// const { presets } = require('./presets-bundle.js');
+// Пока ноль но заданы выше.
+const presets = {};
 // Шаблон ошибки сервера.
 const errorTpl = (obj) => {
 	return `<!DOCTYPE html>
@@ -134,9 +139,11 @@ class App extends EventDispatcher {
 	vizualizerCanvas = null;
 	vizualizerStart = 0;
 	visualTime = 0;
+	vizualizerInit = false;
  	// Конструктор.
 	constructor(win, window, document) {
 		super();
+		this.vizualizerInit = false;
 		this.tray = null;
 		this.audioCtx = null;
 		this.sourceNode = null;
@@ -172,9 +179,10 @@ class App extends EventDispatcher {
 			Object.entries(
 				Object.assign(
 					{},
+					presets,
 					this.window.butterchurnPresets.getPresets(),
 					this.window.butterchurnPresetsExtra.getPresets(),
-					this.window.butterchurnPresetsExtra2.getPresets(),
+					this.window.butterchurnPresetsExtra2.getPresets(),/**/
 				)
 			).sort((a, b) =>  a[0].localeCompare(b[0]))
 		);
@@ -330,6 +338,7 @@ class App extends EventDispatcher {
 				var loadDefault = this.dialogSettings.querySelector("#loadDefault");
 				var notify = this.dialogSettings.querySelector("#notify");
 				var customBg = this.dialogSettings.querySelector("#custombg");
+				var customBgBlock = this.dialogSettings.querySelector(".customBg");
 				var presetsRandom = this.dialogSettings.querySelector("#presetsRandom");
 				var selectPreset = this.dialogSettings.querySelector("#selectPreset");
 				// Выбор файла
@@ -380,6 +389,7 @@ class App extends EventDispatcher {
 							customBg.checked = false;
 							dataStations.custombg = 0;
 						}
+						customBg.checked ? customBgBlock.classList.remove('hidden-block') : customBgBlock.classList.add('hidden-block');
 						// Генерируем событие.
 						customBg.dispatchEvent(new Event("input"));
 						// Загрузка пресетов в рандомно или по порядку.
@@ -522,6 +532,7 @@ class App extends EventDispatcher {
 			const el = e.target;
 			var vol;
 			// Чекбокс #custombg.
+			console.log(el.id)
 			if(el.id == "custombg") {
 				var prevDiv = this.document.querySelector(".customBg");
 				if(el.checked) {
@@ -533,8 +544,8 @@ class App extends EventDispatcher {
 			// Выбор файла #background.
 			if(el.id == "background") {
 				if(el.files.length) {
-					var fl = el.files[0].path.replace(/\\/g, "/");
-					this.document.querySelector(".preview").setAttribute('style', `--background-config: url(${fl})`);
+					var fl = new URL(el.files[0].path.replace(/\\/g, "/"), 'file:///').href;
+					this.document.querySelector(".preview").setAttribute('style', "--background-config: url('"  + fl +  "')");
 				}else{
 					this.document.querySelector(".preview").removeAttribute('style');
 				}
@@ -917,8 +928,14 @@ class App extends EventDispatcher {
 				this.presetsIndex = (this.presetsIndex + 1) % this.presetsNames.length;
 				dataStations.presetsRandom = false;
 			}
-			this.presetsNames.length && this.vizualizer.loadPreset(this.presets[this.presetsNames[this.presetsIndex]], 1.0);
+			// Обязаельная обработка ошибки
+			try {
+				this.presetsNames.length && this.vizualizer.loadPreset(this.presets[this.presetsNames[this.presetsIndex]], 1.0);
+			} catch(e) {
+				this.console.log(e.message);
+			}
 		}
+		// Не обязательно, но лучше пусть будет
 		try {
 			this.document.querySelector(".vizualizer").setAttribute('data-title', this.presetsNames[this.presetsIndex]);
 		} catch (td) {}
@@ -937,10 +954,11 @@ class App extends EventDispatcher {
 			}
 			this.getPreset();
 			this.visualTime = this.window.requestAnimationFrame(this.renderAnimated.bind(this));
+			this.vizualizerInit = true;
 			this.vizualizerStart = setTimeout(() => {
 				// Получить тайтл, разбить по `|` Получить первый;
-				const title = this.radioList.querySelector('li.active').dataset.title;
-				this.vizualizer.launchSongTitleAnim(`${title}`);
+				//const title = this.radioList.querySelector('li.active').dataset.title;
+				//this.vizualizer.launchSongTitleAnim(`${title}`);
 			}, 2000);
 		}).catch(e => {
 			this.console.error(e);
@@ -950,7 +968,13 @@ class App extends EventDispatcher {
 	offVizualizer() {
 		clearTimeout(this.vizualizerStart);
 		clearTimeout(this.presetTime);
-		this.initAudioSystem().then(() => {
+		if(this.vizualizerInit) {
+			this.window.cancelAnimationFrame(this.visualTime);
+			try {
+				this.vizualizer.disconnectAudio(this.sourceNode);
+			}catch(e){}
+		}
+		/*this.initAudioSystem().then(() => {
 			//if(this.visualTime) {
 			//}
 			this.window.cancelAnimationFrame(this.visualTime);
@@ -959,7 +983,7 @@ class App extends EventDispatcher {
 			}catch(e){}
 		}).catch(e => {
 			this.console.error(e);
-		});
+		});*/
 	}
 	// Рендер canvas.
 	renderAnimated() {

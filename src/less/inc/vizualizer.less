@@ -14,6 +14,7 @@
 }
 .fullscreen {
 	.vizualizer {
+		color: #ffffff;
 		&,
 		canvas {
 			display: block;
@@ -21,6 +22,13 @@
 		}
 		canvas {
 			cursor: none;
+		}
+		&::before {
+			position: absolute;
+			display: block;
+			z-index: 999999999;
+			mix-blend-mode: difference;
+			content: attr(data-title);
 		}
 	}
 	&.mouse {

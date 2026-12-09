@@ -918,6 +918,9 @@ class App extends EventDispatcher {
 			}
 			this.presetsNames.length && this.vizualizer.loadPreset(this.presets[this.presetsNames[this.presetsIndex]], 1.0);
 		}
+		try {
+			this.document.querySelector(".vizualizer").setAttribute('data-title', this.presetsNames[this.presetsIndex]);
+		} catch (td) {}
 		this.presetTime = setTimeout(this.getPreset.bind(this), 10000);
 	}
 	// Подключение Визуализатора.
@@ -931,13 +934,13 @@ class App extends EventDispatcher {
 			} else {
 				this.vizualizer.loadPreset(this.presets[this.presetsNames[this.presetsIndex]], 0.0);
 			}
+			this.getPreset();
 			this.visualTime = this.window.requestAnimationFrame(this.renderAnimated.bind(this));
 			this.vizualizerStart = setTimeout(() => {
 				// Получить тайтл, разбить по `|` Получить первый;
 				const title = this.radioList.querySelector('li.active').dataset.title;
 				this.vizualizer.launchSongTitleAnim(`${title}`);
 			}, 2000);
-			this.getPreset();
 		}).catch(e => {
 			this.console.error(e);
 		});

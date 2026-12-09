@@ -76,7 +76,8 @@ process.on('uncaughtException', (error, stackTrace) => {
 	console.error('Стек трассировки:', stackTrace);
 });
 
-const sleep = (ms) => {
+const escapeUnicode = (str) => str.replace(/[\u0080-\uFFFF]/g, ch => '\\u' + ch.charCodeAt(0).toString(16).padStart(4, '0')),
+	sleep = (ms) => {
 		return new Promise(resolve => setTimeout(resolve, ms));
 	},
 	getPath = (...args) => path.join(...args).replace(/[\\]+/g, '/'),
@@ -158,7 +159,14 @@ const sleep = (ms) => {
 						const appLocales = getPath('.', 'application/_locales', f1, f2);
 						const json = fs.readFileSync(file).toString();
 						const minifyJson = JSON.stringify(JSON.parse(json));
-						fs.writeFileSync(appLocales, minifyJson + "\n");
+						fs.writeFileSync(
+							appLocales,
+							escapeUnicode(minifyJson) + "\n",
+							{
+								encoding: "utf8"
+							}
+						);
+						//fs.writeFileSync(appLocales, minifyJson + "\n");
 						log(colors.yellowBright("Запись".padStart(options.maxLength)) + ": " + colors.cyanBright(appLocales));
 					}
 				})

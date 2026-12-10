@@ -3,8 +3,10 @@ const fs = require('fs'),
 	{ log, logTable, logStation, logError, breakLn } = require('./log.js'),
 	colors = require('ansi-colors'),
 	pug = require('pug'),
+	config = require('dotenv').config().parsed,
+	toBoolean = (bool) => ['true', '1', 'yes', 'y'].includes(String(bool).toLowerCase().trim()),
 	getPath = (...args) => path.join(...args).replace(/[\\]+/g, '/'),
-	uniqid = () => URL.createObjectURL(new Blob([])).slice(-36).replace(/-/g, '');
+	{ uniqid } = require('./uniqid.js');
 
 const start = (options) => {
 	options = Object.assign(
@@ -17,7 +19,6 @@ const start = (options) => {
 		options
 	);
 	return new Promise( (resolve, reject) => {
-
 		log(colors.yellowBright(`Компиляция PUG`), true);
 		breakLn();
 

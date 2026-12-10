@@ -1,12 +1,13 @@
 {
-	"1642515985861": {
-		"name": "Ретро FM",
-		"stream": "http://retroserver.streamr.ru:8043/retro64",
-		"id": 1642515985861,
+	"1793118215852": {
 		"favicon": false,
-		"image": false,
 		"genre": [
-			"Эпохи"
-		]
+			"DRUM",
+			"BASS"
+		],
+		"id": 1793118215852,
+		"image": "https://solfm.ru/stations/sol-fm-dnb.png",
+		"name": "Соль FM Drum & Bass",
+		"stream": "https://solfm.ru:8443/dnb128"
 	}
 }

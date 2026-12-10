@@ -1,10 +1,12 @@
 {
-	"1642503758846": {
-		"name": "Hunter.FM «Gospel»",
-		"stream": "https://live.hunter.fm/gospel_low",
-		"id": 1642503758846,
+	"1642532833163": {
 		"favicon": false,
+		"genre": [
+			"DANCE"
+		],
+		"id": 1642532833163,
 		"image": false,
-		"genre": []
+		"name": "Радио DFM «DANCE HALL»",
+		"stream": "https://dfm-dancehall.hostingradio.ru/dancehall96.aacp"
 	}
 }

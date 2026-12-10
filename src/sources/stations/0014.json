@@ -1,12 +1,10 @@
 {
-	"1642579297359": {
-		"name": "Радио DFM «РУССКИЙ РЕЙВ»",
-		"stream": "https://dfm-russianrave.hostingradio.ru/russianrave96.aacp",
-		"id": 1642579297359,
+	"1793118131036": {
 		"favicon": false,
-		"image": false,
-		"genre": [
-			"RUSSIAN"
-		]
+		"genre": [],
+		"id": 1793118131036,
+		"image": "https://solfm.ru/stations/sol-fm.png",
+		"name": "Соль FM",
+		"stream": "https://solfm.ru:8443/online128"
 	}
 }

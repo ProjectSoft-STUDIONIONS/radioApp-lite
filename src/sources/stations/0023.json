@@ -1,12 +1,14 @@
 {
-	"1642503569771": {
-		"name": "Hunter.FM «Tropical»",
-		"stream": "https://live.hunter.fm/tropical_low",
-		"id": 1642503569771,
+	"1793118283828": {
 		"favicon": false,
-		"image": false,
 		"genre": [
-			"Лето"
-		]
+			"Эпохи",
+			"POP",
+			"OLDSCHOOL"
+		],
+		"id": 1793118283828,
+		"image": "https://solfm.ru/stations/sol-fm-90.png",
+		"name": "Соль FM 90-е",
+		"stream": "https://solfm.ru:8443/solfm90_128"
 	}
 }

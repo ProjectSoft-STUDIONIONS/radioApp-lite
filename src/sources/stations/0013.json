@@ -1,12 +1,10 @@
 {
-	"1642579114921": {
-		"name": "Радио DFM «GANGSTA DEEP»",
-		"stream": "https://dfm-gangstadeep.hostingradio.ru/gangstadeep96.aacp",
-		"id": 1642579114921,
+	"1793116367603": {
 		"favicon": false,
+		"genre": [],
+		"id": 1793116367603,
 		"image": false,
-		"genre": [
-			"HOUSE"
-		]
+		"name": "Synthetic FM",
+		"stream": "https://mediaserv38.live-streams.nl:18040/live"
 	}
 }

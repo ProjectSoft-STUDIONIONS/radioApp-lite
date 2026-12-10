@@ -8,7 +8,7 @@ const unzipper = require("unzipper");
 // Возвращаем Boolean если присутствует в массиве - true или false. Если нет - false
 const toBoolean = (bool) => ['true', '1', 'yes', 'y'].includes(String(bool).toLowerCase().trim());
 // Уникальное значение
-const uniqid = () => URL.createObjectURL(new Blob([])).slice(-36).replace(/-/g, '');
+const { uniqid } = require('./uniqid.js');;
 
 let options = {};
 
@@ -197,7 +197,7 @@ function getManifest(){
 				const obj = JSON.parse(file);
 				options.version = options.version ? `v${options.version}` : obj.stable;
 				options.tempvers = options.version.slice(1);
-				options.uniqid = uniqid();
+				options.uniqid = JSON.stringify(uniqid());
 				resolve(options);
 			}).catch((err) => reject(err));
 		}else{

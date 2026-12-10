@@ -1,10 +1,13 @@
 {
-	"1642503686604": {
-		"name": "Hunter.FM «Pisadinha»",
-		"stream": "https://live.hunter.fm/pisadinha_low",
-		"id": 1642503686604,
+	"1752962243541": {
 		"favicon": false,
+		"genre": [
+			"RUSSIAN",
+			"DANCE"
+		],
+		"stream": "https://dfm-russiangold.hostingradio.ru/russiangold96.aacp",
 		"image": false,
-		"genre": []
+		"id": 1752962243541,
+		"name": "Радио DFM «RUSSIAN GOLD»"
 	}
 }

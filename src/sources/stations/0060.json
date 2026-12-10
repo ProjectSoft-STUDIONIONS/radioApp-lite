@@ -1,12 +1,13 @@
 {
-	"1790769154276": {
-		"name": "Зайцев ФМ Bass",
-		"stream": "https://abs.zaycev.fm/bass128k",
-		"id": 1790769154276,
+	"1752607042854": {
+		"name": "Радио Монте-Карло",
+		"stream": "https://montecarlo.hostingradio.ru/montecarlo96.aacp",
+		"id": 1752607042854,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"BASS"
+			"Радиошоу",
+			"POP"
 		]
 	}
 }

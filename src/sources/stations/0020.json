@@ -1,10 +1,13 @@
 {
-	"1642503308637": {
-		"name": "Hunter.FM «SMASH»",
-		"stream": "https://live.hunter.fm/smash_low",
-		"id": 1642503308637,
+	"1793118243156": {
 		"favicon": false,
-		"image": false,
-		"genre": []
+		"genre": [
+			"RAP/URBAN",
+			"Спорт"
+		],
+		"id": 1793118243156,
+		"image": "https://solfm.ru/stations/sol-fm-phonk.png",
+		"name": "Соль FM Phonk",
+		"stream": "https://solfm.ru:8443/phonk128"
 	}
 }

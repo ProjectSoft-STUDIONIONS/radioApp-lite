@@ -1,12 +1,13 @@
 {
-	"1642503624494": {
-		"name": "Hunter.FM «Rock»",
-		"stream": "https://live.hunter.fm/rock_low",
-		"id": 1642503624494,
+	"1752961060502": {
 		"favicon": false,
-		"image": false,
 		"genre": [
-			"ROCK"
-		]
+			"POP",
+			"DANCE"
+		],
+		"id": 1752961060502,
+		"image": false,
+		"name": "Радио DFM «POP DANCE»",
+		"stream": "https://dfm-popdance.hostingradio.ru/popdance96.aacp"
 	}
 }

@@ -1,13 +1,12 @@
 {
-	"1752607042854": {
-		"name": "Радио Монте-Карло",
-		"stream": "https://montecarlo.hostingradio.ru/montecarlo96.aacp",
-		"id": 1752607042854,
+	"1642503624494": {
+		"name": "Hunter.FM «Rock»",
+		"stream": "https://live.hunter.fm/rock_low",
+		"id": 1642503624494,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"Радиошоу",
-			"POP"
+			"ROCK"
 		]
 	}
 }

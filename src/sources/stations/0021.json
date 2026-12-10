@@ -1,10 +1,12 @@
 {
-	"1642503398999": {
-		"name": "Hunter.FM «Pop2K»",
-		"stream": "https://live.hunter.fm/pop2k_low",
-		"id": 1642503398999,
+	"1793118255804": {
 		"favicon": false,
-		"image": false,
-		"genre": []
+		"genre": [
+			"RAP/URBAN"
+		],
+		"id": 1793118255804,
+		"image": "https://solfm.ru/stations/sol-fm-rap.png",
+		"name": "Соль FM Rap",
+		"stream": "https://solfm.ru:8443/rap128"
 	}
 }

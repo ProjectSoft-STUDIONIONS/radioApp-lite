@@ -1,10 +1,12 @@
 {
-	"1642579626518": {
-		"name": "Радио DFM «PRTY»",
-		"stream": "https://dfm-party.hostingradio.ru/dfmparty96.aacp",
-		"id": 1642579626518,
+	"1793118142436": {
 		"favicon": false,
-		"image": false,
-		"genre": []
+		"genre": [
+			"CHILL"
+		],
+		"id": 1793118142436,
+		"image": "https://solfm.ru/stations/sol-fm-chill.png",
+		"name": "Соль FM Chill",
+		"stream": "https://solfm.ru:8443/chill128"
 	}
 }

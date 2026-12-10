@@ -1,12 +1,13 @@
 {
-	"1741329362135": {
-		"name": "POP FM Биробиджан",
-		"stream": "https://stream.popfm-bir.ru:1045/stream",
-		"id": 1741329362135,
+	"1642505473462": {
+		"name": "Радио DFM RUSSIAN «DANCE»",
+		"stream": "https://dfm-dfmrusdance.hostingradio.ru/dfmrusdance96.aacp",
+		"id": 1642505473462,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"POP"
+			"RUSSIAN",
+			"DANCE"
 		]
 	}
 }

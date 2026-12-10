@@ -1,12 +1,13 @@
 {
-	"1642429389890": {
-		"name": "Hunter.FM «80's»",
-		"stream": "https://live.hunter.fm/80s_high",
-		"id": 1642429389890,
+	"1793118228427": {
 		"favicon": false,
-		"image": false,
 		"genre": [
-			"Эпохи"
-		]
+			"CHILL",
+			"Сон"
+		],
+		"id": 1793118228427,
+		"image": "https://solfm.ru/stations/sol-fm-lofi.png",
+		"name": "Соль FM LO-FI",
+		"stream": "https://solfm.ru:8443/lofi128"
 	}
 }

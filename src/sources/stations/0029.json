@@ -1,12 +1,12 @@
 {
-	"1642503882212": {
-		"name": "Hunter.FM «Pop»",
-		"stream": "https://live.hunter.fm/pop_low",
-		"id": 1642503882212,
+	"1642533631334": {
+		"name": "Радио DFM «DEEP»",
+		"stream": "https://dfm-dfmdeep.hostingradio.ru/dfmdeep96.aacp",
+		"id": 1642533631334,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"POP"
+			"HOUSE"
 		]
 	}
 }

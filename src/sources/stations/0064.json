@@ -1,15 +1,14 @@
 {
-	"1790769679212": {
-		"name": "Зайцев ФМ Classic",
-		"stream": "https://abs.zaycev.fm/classic128k",
-		"id": 1790769679212,
+	"1790688580485": {
+		"name": "Зайцев ФМ RUS-POP",
+		"stream": "https://abs.zaycev.fm/ruspop128k",
+		"id": 1790688580485,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"Эпохи",
-			"Сон",
-			"RELAX",
-			"CLASSIC"
+			"RUSSIAN",
+			"POP",
+			"DANCE"
 		]
 	}
 }

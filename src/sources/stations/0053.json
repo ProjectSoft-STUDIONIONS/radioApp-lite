@@ -1,14 +1,13 @@
 {
-	"1790765820241": {
-		"name": "Зайцев ФМ Rus",
-		"stream": "https://abs.zaycev.fm/rus128k",
-		"id": 1790765820241,
+	"1752589693629": {
+		"name": "Радио «Europa Plus - URBAN»",
+		"stream": "https://epdop.hostingradio.ru:8033/ep-urban128.mp3",
+		"id": 1752589693629,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"RUSSIAN",
-			"POP",
-			"DANCE"
+			"RAP/URBAN",
+			"Радиошоу"
 		]
 	}
 }

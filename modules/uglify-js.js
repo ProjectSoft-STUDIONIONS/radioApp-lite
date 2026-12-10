@@ -69,8 +69,7 @@ const start = (options) => {
 			].map(f => {
 				return fs.readFileSync(f).toString();
 			}).join('\n\n');
-			// bcode
-			const resultBc = await minify(bcode/*"\r\n"*/, {
+			const resultBc = await minify(bcode, {
 					compress: true,
 					mangle: false,
 					sourceMap: false,

@@ -1,12 +1,12 @@
 {
-	"1642533631334": {
-		"name": "Радио DFM «DEEP»",
-		"stream": "https://dfm-dfmdeep.hostingradio.ru/dfmdeep96.aacp",
-		"id": 1642533631334,
+	"1642505871300": {
 		"favicon": false,
-		"image": false,
 		"genre": [
-			"HOUSE"
-		]
+			"Эпохи"
+		],
+		"id": 1642505871300,
+		"image": false,
+		"name": "Радио DFM «Дискач 90-х»",
+		"stream": "https://dfm-disc90.hostingradio.ru/disc9096.aacp"
 	}
 }

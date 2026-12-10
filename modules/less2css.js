@@ -3,7 +3,8 @@ var fs = require('fs'),
 	{ log, logTable, logStation, logError, breakLn } = require('./log.js'),
 	colors = require('ansi-colors'),
 	less = require('less'),
-	getPath = (...args) => path.join(...args).replace(/[\\]+/g, '/');
+	getPath = (...args) => path.join(...args).replace(/[\\]+/g, '/'),
+	{ uniqid } = require('./uniqid.js');
 
 const maxLength = 9;
 
@@ -28,7 +29,10 @@ const start = (options) => {
 			var outputLess = await less.render(cropieFile + lessFile , {
 				sourceMap: false,
 				paths: ['./src/less'],
-				compress: true
+				compress: true,
+				modifyVars: {
+					uniqid: JSON.stringify(uniqid())
+				}
 			});
 			// Создаём директорию application/css
 			try {

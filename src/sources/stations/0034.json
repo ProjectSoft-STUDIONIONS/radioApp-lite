@@ -1,14 +1,12 @@
 {
-	"1752588911358": {
-		"name": "Радио «Europa Plus - СВЕЖЕЕ»",
-		"stream": "https://epdop.hostingradio.ru:8033/fresh64.aac",
-		"id": 1752588911358,
+	"1642579773679": {
+		"name": "Радио DFM «SLAP BASS»",
+		"stream": "https://dfm-slapbass.hostingradio.ru/slapbass96.aacp",
+		"id": 1642579773679,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"Радиошоу",
-			"POP",
-			"DANCE"
+			"BASS"
 		]
 	}
 }

@@ -1,14 +1,12 @@
 {
-	"1752590017661": {
-		"name": "Радио «Europa Plus - NEW»",
-		"stream": "https://europaplus.hostingradio.ru:8014/ep-new128.mp3",
-		"id": 1752590017661,
+	"1642515985861": {
+		"name": "Ретро FM",
+		"stream": "http://retroserver.streamr.ru:8043/retro64",
+		"id": 1642515985861,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"Радиошоу",
-			"POP",
-			"DANCE"
+			"Эпохи"
 		]
 	}
 }

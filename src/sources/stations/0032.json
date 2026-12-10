@@ -1,12 +1,12 @@
 {
-	"1752566478351": {
-		"name": "Радио 7",
-		"stream": "https://radio7.hostingradio.ru:8040/radio7128.mp3",
-		"id": 1752566478351,
+	"1642579297359": {
+		"name": "Радио DFM «РУССКИЙ РЕЙВ»",
+		"stream": "https://dfm-russianrave.hostingradio.ru/russianrave96.aacp",
+		"id": 1642579297359,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"POP"
+			"RUSSIAN"
 		]
 	}
 }

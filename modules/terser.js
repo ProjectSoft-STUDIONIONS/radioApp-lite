@@ -65,7 +65,7 @@ const start = async (options) => {
  * @author	ProjectSoft <projectsoft2009@yandex.ru>
  * @license GPL-3.0
  */
-` + writeCode + "\n",
+` + writeCode,
 				"utf8"
 			);
 		} catch (e) {

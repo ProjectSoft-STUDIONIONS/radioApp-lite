@@ -1,12 +1,13 @@
 {
-	"1790690028431": {
-		"name": "Зайцев ФМ Disco",
-		"stream": "https://abs.zaycev.fm/disco128k",
-		"id": 1790690028431,
+	"1752588911358": {
+		"name": "Радио «Europa Plus - СВЕЖЕЕ»",
+		"stream": "https://epdop.hostingradio.ru:8033/fresh64.aac",
+		"id": 1752588911358,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"DISCO",
+			"Радиошоу",
+			"POP",
 			"DANCE"
 		]
 	}

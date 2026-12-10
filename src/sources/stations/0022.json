@@ -1,10 +1,12 @@
 {
-	"1642503474804": {
-		"name": "Hunter.FM «Lofi»",
-		"stream": "https://live.hunter.fm/lofi_low",
-		"id": 1642503474804,
+	"1793118268900": {
 		"favicon": false,
-		"image": false,
-		"genre": []
+		"genre": [
+			"ROCK"
+		],
+		"id": 1793118268900,
+		"image": "https://solfm.ru/stations/sol-fm-rock.png",
+		"name": "Соль FM Rock",
+		"stream": "https://solfm.ru:8443/rock128"
 	}
 }

@@ -1,12 +1,12 @@
 {
-	"1790769026604": {
-		"name": "Зайцев ФМ Metal",
-		"stream": "https://abs.zaycev.fm/metal128k",
-		"id": 1790769026604,
+	"1752606439229": {
+		"name": "Радио Шансон",
+		"stream": "https://chanson.hostingradio.ru:8041/chanson256.mp3",
+		"id": 1752606439229,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"METAL"
+			"Шансон"
 		]
 	}
 }

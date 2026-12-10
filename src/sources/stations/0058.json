@@ -1,12 +1,14 @@
 {
-	"1790768860309": {
-		"name": "Зайцев ФМ Rap",
-		"stream": "https://abs.zaycev.fm/rap128k",
-		"id": 1790768860309,
+	"1752606240303": {
+		"name": "Русское радио",
+		"stream": "https://rusradio.hostingradio.ru/rusradio96.aacp",
+		"id": 1752606240303,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"RAP/URBAN"
+			"RUSSIAN",
+			"POP",
+			"DANCE"
 		]
 	}
 }

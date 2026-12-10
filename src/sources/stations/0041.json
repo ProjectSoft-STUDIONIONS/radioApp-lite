@@ -1,14 +1,10 @@
 {
-	"1752606240303": {
-		"name": "Русское радио",
-		"stream": "https://rusradio.hostingradio.ru/rusradio96.aacp",
-		"id": 1752606240303,
+	"1642503474804": {
+		"name": "Hunter.FM «Lofi»",
+		"stream": "https://live.hunter.fm/lofi_low",
+		"id": 1642503474804,
 		"favicon": false,
 		"image": false,
-		"genre": [
-			"RUSSIAN",
-			"POP",
-			"DANCE"
-		]
+		"genre": []
 	}
 }

@@ -1,12 +1,14 @@
 {
-	"1790765982360": {
-		"name": "Зайцев ФМ RnB",
-		"stream": "https://abs.zaycev.fm/rnb128k",
-		"id": 1790765982360,
+	"1752590017661": {
+		"name": "Радио «Europa Plus - NEW»",
+		"stream": "https://europaplus.hostingradio.ru:8014/ep-new128.mp3",
+		"id": 1752590017661,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"RnB"
+			"Радиошоу",
+			"POP",
+			"DANCE"
 		]
 	}
 }

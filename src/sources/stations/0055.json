@@ -1,12 +1,14 @@
 {
-	"1790766093352": {
-		"name": "Зайцев ФМ Relax",
-		"stream": "https://abs.zaycev.fm/relax128k",
-		"id": 1790766093352,
+	"1752590210709": {
+		"name": "Радио «Europa Plus - PARTY»",
+		"stream": "https://epdop.hostingradio.ru:8033/epparty128.mp3",
+		"id": 1752590210709,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"RELAX"
+			"Радиошоу",
+			"POP",
+			"DANCE"
 		]
 	}
 }

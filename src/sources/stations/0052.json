@@ -1,13 +1,14 @@
 {
-	"1790690209934": {
-		"name": "Зайцев ФМ Шансон",
-		"stream": "https://abs.zaycev.fm/shanson128k",
-		"id": 1790690209934,
+	"1752589562063": {
+		"name": "Радио «Europa Plus - Light»",
+		"stream": "https://europaplus.hostingradio.ru:8014/ep-light128.mp3",
+		"id": 1752589562063,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"RUSSIAN",
-			"Шансон"
+			"Радиошоу",
+			"POP",
+			"DANCE"
 		]
 	}
 }

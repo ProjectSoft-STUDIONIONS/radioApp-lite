@@ -1,12 +1,14 @@
 {
-	"1790689078406": {
-		"name": "Зайцев ФМ NewRock",
-		"stream": "https://abs.zaycev.fm/rock128k",
-		"id": 1790689078406,
+	"1752588207919": {
+		"name": "Радио «Europa Plus»",
+		"stream": "https://europaplus.hostingradio.ru:8030/ep128",
+		"id": 1752588207919,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"ROCK"
+			"Радиошоу",
+			"POP",
+			"DANCE"
 		]
 	}
 }

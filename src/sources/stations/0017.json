@@ -1,12 +1,12 @@
 {
-	"1638619038042": {
-		"name": "Дорожное радио",
-		"stream": "http://stream1.hostingradio.ru:8010/15_aac_96",
-		"id": 1638619038042,
+	"1793118183196": {
 		"favicon": false,
-		"image": false,
 		"genre": [
-			"Дорожное"
-		]
+			"HOUSE"
+		],
+		"id": 1793118183196,
+		"image": "https://solfm.ru/stations/sol-fm-deep.png",
+		"name": "Соль FM Deep",
+		"stream": "https://solfm.ru:8443/deep128"
 	}
 }

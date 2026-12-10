@@ -1,13 +1,12 @@
 {
-	"1790687450213": {
-		"name": "Зайцев ФМ POP",
-		"stream": "https://abs.zaycev.fm/pop128k",
-		"id": 1790687450213,
+	"1642503882212": {
+		"name": "Hunter.FM «Pop»",
+		"stream": "https://live.hunter.fm/pop_low",
+		"id": 1642503882212,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"POP",
-			"DANCE"
+			"POP"
 		]
 	}
 }

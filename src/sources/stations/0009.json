@@ -1,12 +1,13 @@
 {
-	"1642532833163": {
+	"1795067648128": {
 		"favicon": false,
 		"genre": [
-			"DANCE"
+			"ROCK",
+			"RUSSIAN"
 		],
-		"id": 1642532833163,
+		"id": 1795067648128,
 		"image": false,
-		"name": "Радио DFM «DANCE HALL»",
-		"stream": "https://dfm-dancehall.hostingradio.ru/dancehall96.aacp"
+		"name": "Радио 101 Пикник",
+		"stream": "https://pub0101.101.ru/stream/pro/aac/64/157"
 	}
 }

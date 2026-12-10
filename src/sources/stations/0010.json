@@ -1,10 +1,14 @@
 {
-	"1642533308096": {
+	"1795118404132": {
 		"favicon": false,
-		"genre": [],
-		"id": 1642533308096,
+		"genre": [
+			"Дорожное",
+			"RUSSIAN",
+			"Эпохи"
+		],
+		"id": 1795118404132,
 		"image": false,
-		"name": "Радио DFM «INSOMNIA»",
-		"stream": "https://dfm-insomnia.hostingradio.ru/insomnia96.aacp"
+		"name": "Радио 101 Музыка Авторадио",
+		"stream": "https://pub0101.101.ru/stream/pro/aac/64/2"
 	}
 }

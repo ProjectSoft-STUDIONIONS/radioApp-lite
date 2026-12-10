@@ -111,6 +111,7 @@
 | 🌐‍🎧 | **Радио 101. Дискотека СССР** | `https://pub0101.101.ru/stream/pro/aac/64/144` | `POP`, `RUSSIAN`, `Эпохи` |
 | 🌐‍🎧 | **Радио 101 Пикник** | `https://pub0101.101.ru/stream/pro/aac/64/157` | `ROCK`, `RUSSIAN` |
 | 🌐‍🎧 | **Радио 101 Музыка Авторадио** | `https://pub0101.101.ru/stream/pro/aac/64/2` | `Дорожное`, `RUSSIAN`, `Эпохи` |
+| 🌐‍🎧 | **Радио DFM «Дискач 90-х»** | `https://dfm-disc90.hostingradio.ru/disc9096.aacp` | `Эпохи` |
 | 🌐‍🎧 | **Радио Enigmatic Station 1** | `https://listen8.myradio24.com/8226` | --- |
 | 🌐‍🎧 | **Synthetic FM** | `https://mediaserv38.live-streams.nl:18040/live` | --- |
 | 🌐‍🎧 | **Соль FM** | `https://solfm.ru:8443/online128` | --- |
@@ -123,7 +124,6 @@
 | 🌐‍🎧 | **Соль FM Rap** | `https://solfm.ru:8443/rap128` | `RAP/URBAN` |
 | 🌐‍🎧 | **Соль FM Rock** | `https://solfm.ru:8443/rock128` | `ROCK` |
 | 🌐‍🎧 | **Соль FM 90-е** | `https://solfm.ru:8443/solfm90_128` | `Эпохи`, `POP`, `OLDSCHOOL` |
-| 🌐‍🎧 | **Радио DFM «Дискач 90-х»** | `https://dfm-disc90.hostingradio.ru/disc9096.aacp` | `Эпохи` |
 | 🌐‍🎧 | **Радио DFM «DANCE»** | `https://dfm.hostingradio.ru/dfm96.aacp` | `DANCE` |
 | 🌐‍🎧 | **Радио DFM «POP DANCE»** | `https://dfm-popdance.hostingradio.ru/popdance96.aacp` | `POP`, `DANCE` |
 | 🌐‍🎧 | **Радио DFM «RUSSIAN GOLD»** | `https://dfm-russiangold.hostingradio.ru/russiangold96.aacp` | `RUSSIAN`, `DANCE` |
@@ -161,8 +161,8 @@
 | 🌐‍🎧 | **Русское радио** | `https://rusradio.hostingradio.ru/rusradio96.aacp` | `RUSSIAN`, `POP`, `DANCE` |
 | 🌐‍🎧 | **Радио Шансон** | `https://chanson.hostingradio.ru:8041/chanson256.mp3` | `Шансон` |
 | 🌐‍🎧 | **Радио Монте-Карло** | `https://montecarlo.hostingradio.ru/montecarlo96.aacp` | `Радиошоу`, `POP` |
-| 🌐‍🎧 | **Радио SPUTNIK** | `https://icecast-rian.cdnvideo.ru/voicerus` | --- |
 | 🌐‍🎧 | **Дальнобой FM** | `https://srv02.gpmradio.ru:8443/stream/personal/aacp/64/1690790` | `Дорожное` |
+| 🌐‍🎧 | **Радио SPUTNIK** | `https://icecast-rian.cdnvideo.ru/voicerus` | --- |
 | 🌐‍🎧 | **Зайцев ФМ POP** | `https://abs.zaycev.fm/pop128k` | `POP`, `DANCE` |
 | 🌐‍🎧 | **Зайцев ФМ RUS-POP** | `https://abs.zaycev.fm/ruspop128k` | `RUSSIAN`, `POP`, `DANCE` |
 | 🌐‍🎧 | **Зайцев ФМ CLUB** | `https://abs.zaycev.fm/club128k` | `CLUB`, `DANCE` |

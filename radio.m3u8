@@ -20,6 +20,8 @@ https://pub0101.101.ru/stream/pro/aac/64/144
 https://pub0101.101.ru/stream/pro/aac/64/157
 #EXTINF:-1,Радио 101 Музыка Авторадио (Дорожное, RUSSIAN, Эпохи)
 https://pub0101.101.ru/stream/pro/aac/64/2
+#EXTINF:-1,Радио DFM «Дискач 90-х» (Эпохи)
+https://dfm-disc90.hostingradio.ru/disc9096.aacp
 #EXTINF:-1,Радио Enigmatic Station 1
 https://listen8.myradio24.com/8226
 #EXTINF:-1,Synthetic FM
@@ -44,8 +46,6 @@ https://solfm.ru:8443/rap128
 https://solfm.ru:8443/rock128
 #EXTINF:-1,Соль FM 90-е (Эпохи, POP, OLDSCHOOL)
 https://solfm.ru:8443/solfm90_128
-#EXTINF:-1,Радио DFM «Дискач 90-х» (Эпохи)
-https://dfm-disc90.hostingradio.ru/disc9096.aacp
 #EXTINF:-1,Радио DFM «DANCE» (DANCE)
 https://dfm.hostingradio.ru/dfm96.aacp
 #EXTINF:-1,Радио DFM «POP DANCE» (POP, DANCE)
@@ -120,10 +120,10 @@ https://rusradio.hostingradio.ru/rusradio96.aacp
 https://chanson.hostingradio.ru:8041/chanson256.mp3
 #EXTINF:-1,Радио Монте-Карло (Радиошоу, POP)
 https://montecarlo.hostingradio.ru/montecarlo96.aacp
-#EXTINF:-1,Радио SPUTNIK
-https://icecast-rian.cdnvideo.ru/voicerus
 #EXTINF:-1,Дальнобой FM (Дорожное)
 https://srv02.gpmradio.ru:8443/stream/personal/aacp/64/1690790
+#EXTINF:-1,Радио SPUTNIK
+https://icecast-rian.cdnvideo.ru/voicerus
 #EXTINF:-1,Зайцев ФМ POP (POP, DANCE)
 https://abs.zaycev.fm/pop128k
 #EXTINF:-1,Зайцев ФМ RUS-POP (RUSSIAN, POP, DANCE)

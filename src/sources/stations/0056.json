@@ -1,13 +1,13 @@
 {
-	"1790766139096": {
-		"name": "Зайцев ФМ Зайчата",
-		"stream": "https://abs.zaycev.fm/zaychata128k",
-		"id": 1790766139096,
+	"1752590414140": {
+		"name": "Радио «Europa Plus - TOP 40»",
+		"stream": "https://europaplus.hostingradio.ru:8014/ep-top256.mp3",
+		"id": 1752590414140,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"CHILL",
-			"OLDSCHOOL",
+			"Радиошоу",
+			"POP",
 			"DANCE"
 		]
 	}

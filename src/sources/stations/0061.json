@@ -1,14 +1,11 @@
 {
-	"1790769320348": {
-		"name": "Зайцев ФМ Love",
-		"stream": "https://abs.zaycev.fm/love128k",
-		"id": 1790769320348,
+	"1752774131026": {
+		"name": "Дальнобой FM",
+		"stream": "https://srv02.gpmradio.ru:8443/stream/personal/aacp/64/1690790",
+		"id": 1752774131026,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"Эпохи",
-			"LOVE",
-			"DANCE",
 			"Дорожное"
 		]
 	}

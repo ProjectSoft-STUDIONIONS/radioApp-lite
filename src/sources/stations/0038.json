@@ -1,14 +1,12 @@
 {
-	"1752590210709": {
-		"name": "Радио «Europa Plus - PARTY»",
-		"stream": "https://epdop.hostingradio.ru:8033/epparty128.mp3",
-		"id": 1752590210709,
+	"1642429389890": {
+		"name": "Hunter.FM «80's»",
+		"stream": "https://live.hunter.fm/80s_high",
+		"id": 1642429389890,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"Радиошоу",
-			"POP",
-			"DANCE"
+			"Эпохи"
 		]
 	}
 }

@@ -532,7 +532,7 @@ class App extends EventDispatcher {
 			const el = e.target;
 			var vol;
 			// Чекбокс #custombg.
-			console.log(el.id)
+			// console.log(el.id)
 			if(el.id == "custombg") {
 				var prevDiv = this.document.querySelector(".customBg");
 				if(el.checked) {
@@ -1683,11 +1683,11 @@ class App extends EventDispatcher {
 	// Импорт станций и настроек.
 	importStations() {
 		try {
-			this.console.log("ИМПОРТ");
+			// this.console.log("ИМПОРТ");
 			nwdialog.openFileDialog(['.json'], false, (file) => {
 				if(file !== false) {
 					player.stop();
-					this.console.log(file)
+					// this.console.log(file)
 					this.document.querySelector('main').classList.add('saving');
 					setTimeout(() => {
 						const readFile = fs.readFileSync(file).toString();
@@ -1729,9 +1729,9 @@ class App extends EventDispatcher {
 						};
 						if(json.custombg) {
 							const mt = json.custombg.split(',')[0].split(':')[1].split(';')[0];
-							this.console.log(mt);
+							// this.console.log(mt);
 							const ext = mime.getExtension(mt);
-							this.console.log(ext);
+							// this.console.log(ext);
 							if(ext) {
 								const time = new Date().getTime();
 								const custombg = json.custombg.split(';base64,').pop();
@@ -1878,12 +1878,10 @@ class App extends EventDispatcher {
 		if(el = this.radioList.querySelector(`li.active`)){
 			const { id, name, stream, title } = el.dataset;
 			const _title = title.length > 3 ? title : name;
-			const favicon = `${this.GLOB_SERVER.URL}/` + (fs.existsSync(path.join(this.DATA_DIR, `${id}.png`)) ? `${id}.png?` : `image_fav.png?`) + (new Date()).getTime();
 			const provider = selectProvider(stream);
-			console.log(provider);
 			provider.getMetaData(stream).then(async (data) => {
 				if(player.isPlaying()){
-					this.console.log(data);
+					// this.console.log(data);
 					const $_title = String(data.title).trim();
 					const $_artist = String(data.artist).trim();
 					const icon = new this.window.URL(path.join(this.DATA_DIR, (fs.existsSync(path.join(this.DATA_DIR, `${id}_big.png`)) ? `${id}_big.png` : `image_big.png`))).href;
@@ -1910,7 +1908,7 @@ class App extends EventDispatcher {
 							//
 						}
 						// Отправить сообщение для отображения.
-						this.console.log({ icon: icon, favicon: favicon, id: id, name: name, title: out, image: $_image});
+						// this.console.log({ icon: icon, favicon: favicon, id: id, name: name, title: out, image: $_image});
 						this.spawnNotification({ icon: icon, favicon: favicon, id: id, name: name, title: out, image: $_image});
 					}
 					el.setAttribute("data-title", out);
@@ -2015,21 +2013,21 @@ class App extends EventDispatcher {
 	spawnNotification(data) {
 		const _this = this;
 		const { icon, favicon, id, name, title, image } = data;
+		const iconPath = path.join(DATA_DIR, `${id}.png`);
+		const imagePath = path.join(DATA_DIR, `${id}_big.png`);
 		_this.window.navigator.mediaSession.metadata = new _this.window.MediaMetadata({
 			title: name,
 			artist: title,
 			album: "",
 			artwork: [
 				{
-					src: favicon,
+					src: iconPath,
 					type: "image/png",
 					sizes: '180x180',
 				}
 			]
 		});
 		_this.vizualizer && _this.vizualizer.launchSongTitleAnim(`${title}`);
-		const iconPath = path.join(DATA_DIR, `${id}.png`);
-		const imagePath = path.join(DATA_DIR, `${id}_big.png`);
 		try {
 			// Сборка ведётся только под платформу win32
 			if(os.platform() == 'win32') {
@@ -2283,7 +2281,7 @@ class App extends EventDispatcher {
 	}
 	set presetsSelectIndex(value) {
 		const num = Number(value);
-		this.console.log(this.presetsNames.length);
+		// this.console.log(this.presetsNames.length);
 		const max = this.presetsNames.length - 1;
 		dataStations.presetindex = !Number.isFinite(num) ? -1 : Math.max(-1, Math.min(Math.floor(num), max));
 	}

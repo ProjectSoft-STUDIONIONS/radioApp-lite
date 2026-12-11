@@ -6,6 +6,22 @@ const { log, logError, breakLn } = require("./log.js");
 
 const getPath = (...args) => path.join(...args).replace(/[\\]+/g, "/");
 
+// Рекурсивный обход: собираем все .js с сохранением относительных путей
+const collectFiles = (srcDir, outDir, files = []) => {
+	for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
+		const src = path.join(srcDir, entry.name);
+		const dest = getPath(outDir, entry.name);
+
+		if (entry.isDirectory()) {
+			collectFiles(src, dest, files);
+		} else if (entry.isFile() && entry.name.endsWith(".js")) {
+			files.push({ src, dest });
+		}
+	}
+
+	return files;
+};
+
 const start = async (options) => {
 	options = Object.assign(
 		{
@@ -25,16 +41,9 @@ const start = async (options) => {
 
 	if (!fs.existsSync(srcDir)) {
 		throw new Error(`Исходная директория не найдена: ${srcDir}`);
-		return;
 	}
 
-	// Только .js файлы
-	const items = fs.readdirSync(srcDir, { withFileTypes: true })
-		.filter(file => file.isFile() && file.name.endsWith(".js"))
-		.map(file => ({
-			src: path.join(srcDir, file.name),
-			dest: getPath(outDir, file.name)
-		}));
+	const items = collectFiles(srcDir, outDir);
 
 	for (const item of items) {
 		try {
@@ -56,6 +65,9 @@ const start = async (options) => {
 			});
 
 			const writeCode = options.sdk ? srcCode : result.code;
+
+			// Подпапка может не существовать — создаём всю иерархию
+			fs.mkdirSync(path.dirname(item.dest), { recursive: true });
 
 			fs.writeFileSync(
 				item.dest,
@@ -79,6 +91,7 @@ const start = async (options) => {
 			throw report;
 		}
 	}
+
 	breakLn();
 	log(colors.yellowBright("Минимизация modules завершена"), true);
 	breakLn();

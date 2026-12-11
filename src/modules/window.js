@@ -4,7 +4,7 @@ const path = require('path');
 const http = require('http');
 const { URL } = require('url');
 const mime = require('mime').default;
-const icy = require('icy');
+// const icy = require('icy');
 const { toastNotify } = require('./toast.js');
 const EventDispatcher = require('./eventdispatcher.js');
 const StationEl = require('./station.js');
@@ -1870,9 +1870,107 @@ class App extends EventDispatcher {
 			});
 		this.saveStations();
 	}
-	// Запрос метаданных потока. Работает от id станции.
+	// Запрос метаданных потока. Работает от stream станции.
 	getMetaData() {
 		metainterval && clearTimeout(metainterval);
+		const { selectProvider } = require("./providers");
+		let el;
+		if(el = this.radioList.querySelector(`li.active`)){
+			const { id, name, stream, title } = el.dataset;
+			const _title = title.length > 3 ? title : name;
+			const favicon = `${this.GLOB_SERVER.URL}/` + (fs.existsSync(path.join(this.DATA_DIR, `${id}.png`)) ? `${id}.png?` : `image_fav.png?`) + (new Date()).getTime();
+			const provider = selectProvider(stream);
+			console.log(provider);
+			provider.getMetaData(stream).then(async (data) => {
+				if(player.isPlaying()){
+					this.console.log(data);
+					const $_title = String(data.title).trim();
+					const $_artist = String(data.artist).trim();
+					const icon = new this.window.URL(path.join(this.DATA_DIR, (fs.existsSync(path.join(this.DATA_DIR, `${id}_big.png`)) ? `${id}_big.png` : `image_big.png`))).href;
+					const favicon = new this.window.URL(path.join(this.DATA_DIR, (fs.existsSync(path.join(this.DATA_DIR, `${id}.png`)) ? `${id}.png` : `image_fav.png`))).href;
+					const $_image = data.image ? String(data.image).trim() : `${this.GLOB_SERVER.URL}/` + (fs.existsSync(path.join(this.DATA_DIR, `${id}_big.png`)) ? `${id}_big.png` : `image_big.png`);
+					
+					let out = "";
+					if($_artist.length) {
+						if($_title.length > 3 && !/^{(?:\s+)?"/.test($_title)) {
+							out = [$_artist, $_title].join(" - ");
+						} else {
+							out = $_artist;
+						}
+					} else {
+						if($_title.length > 3 && !/^{(?:\s+)?"/.test($_title)) {
+							out = $_title;
+						} else {
+							out = name;
+						}
+					}
+					this.title = out + ' | ' + locale.get("appName");
+					if(out !== _title && out.length > 3 && !/^{(?:\s+)?"/.test($_title)) {
+						if(data.image) {
+							//
+						}
+						// Отправить сообщение для отображения.
+						this.console.log({ icon: icon, favicon: favicon, id: id, name: name, title: out, image: $_image});
+						this.spawnNotification({ icon: icon, favicon: favicon, id: id, name: name, title: out, image: $_image});
+					}
+					el.setAttribute("data-title", out);
+					metainterval = setTimeout(() => this.getMetaData(), 5000);
+				} else {
+					el.setAttribute("data-title", name);
+					this.title = locale.get("appName");
+				}
+			}).catch(e => {
+				if(player.isPlaying()) {
+					this.title = name + ' | ' + locale.get("appName");
+					metainterval = setTimeout(() => this.getMetaData(), 5000);
+				} else {
+					this.title = locale.get("appName");
+				}
+				el.setAttribute("data-title", name);
+			});
+		} else {
+			this.title = locale.get("appName");
+		}
+/*
+			icy.get(player.stream, (res) => {
+				const _title = title.length > 5 ? title : name;
+				res.on('metadata', (metadata) => {
+					const parsed = icy.parse(metadata);
+					const $_title = String(parsed.StreamTitle).trim();
+					const icon = `${this.GLOB_SERVER.URL}/` + (fs.existsSync(path.join(this.DATA_DIR, `${id}_big.png`)) ? `${id}_big.png?` : `image_big.png?`) + (new Date()).getTime();
+					const favicon = `${this.GLOB_SERVER.URL}/` + (fs.existsSync(path.join(this.DATA_DIR, `${id}.png`)) ? `${id}.png?` : `image_fav.png?`) + (new Date()).getTime();
+					if(player.isPlaying()){
+						if($_title.length > 5 && !/^{(?:\s+)?"/.test($_title)) {
+							this.title = $_title + ' | ' + name + ' | ' + locale.get("appName");
+						}else{
+							this.title = name + ' | ' + locale.get("appName");
+						}
+						if($_title !== _title && $_title.length > 5 && !/^{(?:\s+)?"/.test($_title)) {
+							el.setAttribute("data-title", $_title);
+							// Отправить сообщение для отображения.
+							this.spawnNotification({icon: icon, favicon: favicon, id: id, name: name, title: $_title});
+						} else {
+							el.setAttribute("data-title", _title);
+						}
+						metainterval = setTimeout(() => this.getMetaData(), 5000);
+					} else {
+						el.setAttribute("data-title", name);
+						this.title = locale.get("appName");
+					}
+				}).on("error", (err) => {
+					this.console.log('err', err);
+					player.isPlaying() ? (
+						this.title = name + ' | ' + locale.get("appName"),
+						metainterval = setTimeout(() => this.getMetaData(), 5000)
+					) : (
+						el.setAttribute("data-title", name),
+						this.title = locale.get("appName")
+					);
+				});
+			});
+*/
+		// Извлечём информацию о провайдере
+/*
 		const el = this.radioList.querySelector(`li.active`);
 		const { id, name, stream, title } = el.dataset;
 		icy.get(player.stream, (res) => {
@@ -1911,12 +2009,12 @@ class App extends EventDispatcher {
 				);
 			});
 		});
-		//
+*/
 	}
 	// Отправка сообщения для отображения.
 	spawnNotification(data) {
 		const _this = this;
-		const {icon, favicon, id, name, title} = data;
+		const { icon, favicon, id, name, title, image } = data;
 		_this.window.navigator.mediaSession.metadata = new _this.window.MediaMetadata({
 			title: name,
 			artist: title,
@@ -1938,7 +2036,9 @@ class App extends EventDispatcher {
 				// Определить систему windows
 				// Если меньше 10-ой версии toast нет.
 				// Нужно вывести стандартный chrome toast
+				// toast windows пока выбрасываем. Поддержка загрузки изображений по url нет
 				let winVersion = parseInt(os.release().split('.')[0]);
+				/* start --------------
 				if(winVersion >= 10) {
 					// Выводим toast
 					dataStations.notify && toastNotify({
@@ -1951,6 +2051,7 @@ class App extends EventDispatcher {
 						_this.console.error(e);
 					});
 				} else {
+				-------------- end */
 					// Выводим chrome.notifications
 					if(dataStations.notify) {
 						chrome.notifications.getPermissionLevel(
@@ -1962,13 +2063,15 @@ class App extends EventDispatcher {
 										title: name,
 										message: title,
 										iconUrl: favicon,
-										imageUrl: imagePath
+										imageUrl: image
 									}, () => {})
 								);
 							}
 						);
 					} 
+				/* start --------------
 				}
+				-------------- end */
 			}
 		} catch(e){
 			_this.console.error(e);

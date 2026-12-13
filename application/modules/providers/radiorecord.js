@@ -1,0 +1,7 @@
+/**!
+ * Module radiorecord.js for "Your Radio"
+ *
+ * @author	ProjectSoft <projectsoft2009@yandex.ru>
+ * @license GPL-3.0
+ */
+const domainRegx=/(radiorecord\.hostingradio\.ru)/i,adapterFor=t=>{const e=require("url");return{"http:":require("http"),"https:":require("https")}[e.parse(t).protocol]},emptyResult=()=>({title:"",artist:"",image:!1}),getInt=t=>{const e=Number(t);return Number.isFinite(e)&&e>=0?Math.floor(e):0};module.exports={mayUse:t=>domainRegx.test(t),getName:"radiorecord",getMetaData:(t,e)=>new Promise((t,r)=>{if(getInt(e)>0){const r=`https://www.radiorecord.ru/api/station/history/?id=${getInt(e)}&hash=${Math.floor(1e12*Math.random())}`;adapterFor(r).get(r,e=>{if(200!==e.statusCode)return void t(emptyResult());const r=(e.headers["content-encoding"]||"").toLowerCase().includes("gzip"),o=[];e.on("data",t=>o.push(t)),e.on("end",()=>{const e=Buffer.concat(o);var i=e;if(r)try{i=require("zlib").gunzipSync(e)}catch(e){return void t(emptyResult())}let s="",a="",n=!1;try{let t=JSON.parse(i.toString("utf8")),{song:e,artist:r,image600:o}=t.result.history[0];console.log(e,r,o),s=e.trim(),a=r.trim(),n=!/^[\\/]/.test(String(o).trim())&&o}catch(t){}t({title:s,artist:a,image:n})}),e.on("error",e=>{t(emptyResult())})}).on("error",e=>{t(emptyResult())})}else t(emptyResult())})};

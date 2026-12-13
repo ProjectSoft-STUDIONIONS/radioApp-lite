@@ -4,4 +4,4 @@
  * @author	ProjectSoft <projectsoft2009@yandex.ru>
  * @license GPL-3.0
  */
-const providers=[require("./zaycevfm")];module.exports={selectProvider:r=>{for(let e of providers)if(e.mayUse(r))return e;return require("./icyparser")}};
+const providers=[require("./zaycevfm"),require("./radiorecord")];module.exports={selectProvider:r=>{for(let e of providers)if(e.mayUse(r))return e;return require("./icyparser")}};

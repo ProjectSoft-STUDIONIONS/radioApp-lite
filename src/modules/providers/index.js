@@ -1,5 +1,6 @@
 const providers = [
-	require("./zaycevfm")
+	require("./zaycevfm"),
+	require("./radiorecord"),
 ];
 
 module.exports = {

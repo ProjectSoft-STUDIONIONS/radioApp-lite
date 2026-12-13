@@ -14,8 +14,8 @@ const emptyResult = () => ({ title: '', artist: '', image: false });
 // Артист - Песня
 module.exports = {
 	mayUse: url => domainRegx.test(url),
-	getName: 'zaycev.fm',
-	getMetaData: url => {
+	getName: 'zaycevfm',
+	getMetaData: (url, sid) => {
 		return new Promise((resolve, reject) => {
 			const match = aliasRegx.exec(url);
 			if(match.length == 2){

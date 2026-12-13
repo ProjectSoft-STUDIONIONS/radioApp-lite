@@ -296,6 +296,7 @@ const parseLocales = (length = 9) => {
 					values = Object.keys(values).sort().reduce((acc, key) => ({
 						...acc, [key]: values[key]
 					}), {});
+					values.sid = values.sid || 0;
 					values.id = parseInt(key);
 					if(!values.genre) {
 						values.genre = [];
@@ -370,12 +371,25 @@ const parseLocales = (length = 9) => {
 				breakLn();
 				for(let i = 0; i < stations.length; ++i){
 					const station = stations[i];
-					const [dateValues, timeValues] = station.updated.split(' ');
+
+					const {
+						id: sid,
+						icon_fill_white: icon,
+						stream_320: stream,
+						genre: genres,
+						title,
+						updated
+					} = stations[i];
+
+					const [dateValues, timeValues] = updated.split(' ');
 					const [day, month, year] = dateValues.split('.');
 					const [hours, minutes, seconds] = timeValues.split(':');
-					const icon = station.icon_fill_white;
-					const stream = station.stream_320;
-					const name = `Radio Record «${station.title}»`;
+					
+					//const icon = station.icon_fill_white;
+					//const stream = station.stream_320;
+
+					const name = `Radio Record «${title}»`;
+
 					const ms = (new Date()).getMilliseconds();
 					const date = new Date(
 						+year,
@@ -386,7 +400,7 @@ const parseLocales = (length = 9) => {
 						+seconds
 					);
 					const id = date.getTime();
-					const genre = station.genre.map((st) => st.name);
+					const genre = genres.map((st) => st.name);
 					/**
 					 * Загружаем изображение для станции
 					 */
@@ -432,6 +446,7 @@ const parseLocales = (length = 9) => {
 						"id": id,
 						"image": `data:image/png;base64,${bigicon}`,
 						"name": name,
+						"sid": sid,
 						"stream": stream,
 					};
 				}

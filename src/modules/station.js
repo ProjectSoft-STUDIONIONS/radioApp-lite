@@ -4,11 +4,12 @@ class StationComponent {
 		this.station = station;
 		this.li = document.createElement('li');
 		this.li.className = 'radio-item';
-		this.li.dataset.id = station.id; // обязательно для Sortable
+		this.li.dataset.id = this.getInt(station.id); // обязательно для Sortable
 		this.li.dataset.name = station.name;
 		this.li.dataset.genre = station.genre.join(",");
 		this.li.dataset.stream = station.stream;
 		this.li.dataset.title = station.name;
+		this.li.dataset.sid = this.getInt(station.sid);
 
 		// Разметка станции
 		this.li.innerHTML = `<div class="radio-item-box">` +
@@ -38,6 +39,11 @@ class StationComponent {
 		}
 		// Вся логика станции — тут
 		this.bindEvents();
+	}
+
+	getInt(num) {
+		const n = Number(num);
+		return Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
 	}
 
 	bindEvents() {

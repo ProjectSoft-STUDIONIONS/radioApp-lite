@@ -114,9 +114,15 @@ menuLi.append(removeStationItem);
 menuLi.append(separator);
 menuLi.append(exportStations);
 menuLi.append(importStations);
+
 // буфер обмена.
 const clipboard = nw.Clipboard.get();
 
+// Только число от 0 до максимально возможного
+const getInt = (num) => {
+	const n = Number(num);
+	return Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
+};
 
 
 class App extends EventDispatcher {
@@ -756,7 +762,7 @@ class App extends EventDispatcher {
 					e.preventDefault();
 					const li = e.target.classList.contains('radio-item') ? e.target : e.target.closest('li.radio-item');
 					// Формируем меню.
-					const {id, name, genre, stream, title} = li.dataset;
+					const {id, name, genre, sid, stream, title} = li.dataset;
 					copyStationItem.label = locale.get("copyTitle", [name]);
 					editStationItem.label = locale.get("editTitle", [name]);
 					removeStationItem.label = locale.get("deleteTitle", [name]);
@@ -789,9 +795,10 @@ class App extends EventDispatcher {
 						ok.onclick = (e) => {
 							ok.onclick = null;
 							this.removeStation({
-								id: id,
+								id: getInt(id),
 								name: name,
 								genre: genre,
+								sid: getInt(sid),
 								stream: stream,
 								title: title
 							});
@@ -810,9 +817,10 @@ class App extends EventDispatcher {
 							favicon: this.GLOB_SERVER.URL + `/${id}.png?${new Date().getTime()}`,
 							genre: genre,
 							genres: dataStations.genre,
-							id: id,
+							id: getInt(id),
 							image: this.GLOB_SERVER.URL + `/${id}_big.png?${new Date().getTime()}`,
 							name: name,
+							sid: getInt(sid),
 							stream: stream,
 							title: title
 						});
@@ -974,16 +982,6 @@ class App extends EventDispatcher {
 				this.vizualizer.disconnectAudio(this.sourceNode);
 			}catch(e){}
 		}
-		/*this.initAudioSystem().then(() => {
-			//if(this.visualTime) {
-			//}
-			this.window.cancelAnimationFrame(this.visualTime);
-			try {
-				this.vizualizer.disconnectAudio(this.sourceNode);
-			}catch(e){}
-		}).catch(e => {
-			this.console.error(e);
-		});*/
 	}
 	// Рендер canvas.
 	renderAnimated() {
@@ -1222,7 +1220,7 @@ class App extends EventDispatcher {
 		}, JSON.parse(fs.readFileSync(SOURCE_FILE).toString()));
 		for (const key in dataStations.stations) {
 			const station = dataStations.stations[key];
-			const { favicon, genre, id, image, name, stream } = dataStations.stations[key];
+			const { favicon, genre, id, image, name, sid, stream } = dataStations.stations[key];
 			const favData = favicon.split(';base64,').pop();
 			const imgData = image.split(';base64,').pop();
 			for(const gn in genre) {
@@ -1232,8 +1230,9 @@ class App extends EventDispatcher {
 			}
 			temp.stations[key] = {
 				genre: genre,
-				id: id,
+				id: getInt(id),
 				name: name,
+				sid: getInt(sid),
 				stream: stream
 			};
 			try {
@@ -1244,6 +1243,7 @@ class App extends EventDispatcher {
 					genre: genre,
 					id: id,
 					name: name,
+					sid: getInt(sid),
 					stream: stream,
 				}, this.document, this.GLOB_SERVER.URL);
 				list.append(st.li);
@@ -1315,13 +1315,14 @@ class App extends EventDispatcher {
 		}, dataFile);
 		for (const key in dataStations.stations) {
 			const station = dataStations.stations[key];
-			const { genre, id, name, stream } = dataStations.stations[key];
+			const { genre, id, name, sid, stream } = dataStations.stations[key];
 			try {
 				// Ставим станцию в лист.
 				var st= new StationEl({
 					genre: genre,
 					id: id,
 					name: name,
+					sid: getInt(sid),
 					stream: stream,
 				}, this.document, this.GLOB_SERVER.URL);
 				list.append(st.li);
@@ -1367,6 +1368,7 @@ class App extends EventDispatcher {
 			id: id,
 			image: this.GLOB_SERVER.URL + `/${id}_big.png?${new Date().getTime()}`,
 			name: name,
+			sid: sid,
 			stream: stream,
 			title: title
 		}
@@ -1517,9 +1519,10 @@ class App extends EventDispatcher {
 				const element = data.type == "insert" ? this.document.createElement("li") : this.radioList.querySelector(`li[data-id="${data.id}"]`);
 				name.value = String(name.value).trim();
 				stream.value = String(stream.value).trim();
-				element.setAttribute("data-id", data.id);
+				element.setAttribute("data-id", getInt(data.id));
 				element.setAttribute("data-name", name.value);
 				element.setAttribute("data-title", name.value);
+				element.setAttribute("data-sid", getInt(data.sid));
 				element.setAttribute("data-stream", stream.value);
 				element.setAttribute("data-genre", tagsEditor.getAttribute("list").trim());
 				// Вставить в лист.
@@ -1569,6 +1572,7 @@ class App extends EventDispatcher {
 			id: new Date().getTime(),
 			image: "",
 			name: "",
+			sid: 0,
 			stream: "",
 			title: ""
 		});
@@ -1644,12 +1648,15 @@ class App extends EventDispatcher {
 				dataStations.stations[key].genre.forEach(f => {
 					setters.add(f);
 				});
+				const n = parseInt(dataStations.stations[key], 10);
+				const sid = Number.isNaN(n) ? 0 : n;
 				saveStations.stations[key] = {
 					favicon: `data:image/png;base64,${favicon}`,
 					genre: dataStations.stations[key].genre,
-					id: key,
+					id: getInt(key),
 					image: `data:image/png;base64,${image}`,
 					name: dataStations.stations[key].name,
+					sid: getInt(dataStations.stations[key].sid),
 					stream: dataStations.stations[key].stream
 				}
 			}
@@ -1740,11 +1747,12 @@ class App extends EventDispatcher {
 							}
 						}
 						for (const key in json.stations) {
-							const { favicon, genre, id, image, name, stream } = json.stations[key];
+							const { favicon, genre, id, image, name, sid, stream } = json.stations[key];
 							temp.stations[key] = {
 								genre: genre,
-								id: id,
+								id: getInt(id),
 								name: name,
+								sid: getInt(sid),
 								stream: stream
 							};
 							for(const gn in genre) {
@@ -1787,12 +1795,13 @@ class App extends EventDispatcher {
 		var active = 0;
 		stations = {};
 		for (const key in lis) {
-			const { id, name, stream, genre } = lis[key].dataset;
+			const { id, name, stream, genre, sid } = lis[key].dataset;
 			const tempGenre = genre.split(',').map(f => String(f).trim());
 			stations[id] = {
 				genre: tempGenre,
-				id: id,
+				id: getInt(id),
 				name: name,
+				sid: getInt(sid),
 				stream: stream,
 			}
 			// Собрать жанры.
@@ -1876,12 +1885,12 @@ class App extends EventDispatcher {
 		const { selectProvider } = require("./providers");
 		let el;
 		if(el = this.radioList.querySelector(`li.active`)){
-			const { id, name, stream, title } = el.dataset;
+			const { id, name, stream, title, sid } = el.dataset;
 			const _title = title.length > 3 ? title : name;
 			const provider = selectProvider(stream);
-			provider.getMetaData(stream).then(async (data) => {
+			provider.getMetaData(stream, getInt(sid)).then(async (data) => {
+				this.console.log(data);
 				if(player.isPlaying()){
-					// this.console.log(data);
 					const $_title = String(data.title).trim();
 					const $_artist = String(data.artist).trim();
 					const icon = new this.window.URL(path.join(this.DATA_DIR, (fs.existsSync(path.join(this.DATA_DIR, `${id}_big.png`)) ? `${id}_big.png` : `image_big.png`))).href;
@@ -1918,6 +1927,7 @@ class App extends EventDispatcher {
 					this.title = locale.get("appName");
 				}
 			}).catch(e => {
+				this.console.log(e.message);
 				if(player.isPlaying()) {
 					this.title = name + ' | ' + locale.get("appName");
 					metainterval = setTimeout(() => this.getMetaData(), 5000);
@@ -1929,85 +1939,6 @@ class App extends EventDispatcher {
 		} else {
 			this.title = locale.get("appName");
 		}
-/*
-			icy.get(player.stream, (res) => {
-				const _title = title.length > 5 ? title : name;
-				res.on('metadata', (metadata) => {
-					const parsed = icy.parse(metadata);
-					const $_title = String(parsed.StreamTitle).trim();
-					const icon = `${this.GLOB_SERVER.URL}/` + (fs.existsSync(path.join(this.DATA_DIR, `${id}_big.png`)) ? `${id}_big.png?` : `image_big.png?`) + (new Date()).getTime();
-					const favicon = `${this.GLOB_SERVER.URL}/` + (fs.existsSync(path.join(this.DATA_DIR, `${id}.png`)) ? `${id}.png?` : `image_fav.png?`) + (new Date()).getTime();
-					if(player.isPlaying()){
-						if($_title.length > 5 && !/^{(?:\s+)?"/.test($_title)) {
-							this.title = $_title + ' | ' + name + ' | ' + locale.get("appName");
-						}else{
-							this.title = name + ' | ' + locale.get("appName");
-						}
-						if($_title !== _title && $_title.length > 5 && !/^{(?:\s+)?"/.test($_title)) {
-							el.setAttribute("data-title", $_title);
-							// Отправить сообщение для отображения.
-							this.spawnNotification({icon: icon, favicon: favicon, id: id, name: name, title: $_title});
-						} else {
-							el.setAttribute("data-title", _title);
-						}
-						metainterval = setTimeout(() => this.getMetaData(), 5000);
-					} else {
-						el.setAttribute("data-title", name);
-						this.title = locale.get("appName");
-					}
-				}).on("error", (err) => {
-					this.console.log('err', err);
-					player.isPlaying() ? (
-						this.title = name + ' | ' + locale.get("appName"),
-						metainterval = setTimeout(() => this.getMetaData(), 5000)
-					) : (
-						el.setAttribute("data-title", name),
-						this.title = locale.get("appName")
-					);
-				});
-			});
-*/
-		// Извлечём информацию о провайдере
-/*
-		const el = this.radioList.querySelector(`li.active`);
-		const { id, name, stream, title } = el.dataset;
-		icy.get(player.stream, (res) => {
-			const _title = title.length > 5 ? title : name;
-			res.on('metadata', (metadata) => {
-				const parsed = icy.parse(metadata);
-				const $_title = String(parsed.StreamTitle).trim();
-				const icon = `${this.GLOB_SERVER.URL}/` + (fs.existsSync(path.join(this.DATA_DIR, `${id}_big.png`)) ? `${id}_big.png?` : `image_big.png?`) + (new Date()).getTime();
-				const favicon = `${this.GLOB_SERVER.URL}/` + (fs.existsSync(path.join(this.DATA_DIR, `${id}.png`)) ? `${id}.png?` : `image_fav.png?`) + (new Date()).getTime();
-				if(player.isPlaying()){
-					if($_title.length > 5 && !/^{(?:\s+)?"/.test($_title)) {
-						this.title = $_title + ' | ' + name + ' | ' + locale.get("appName");
-					}else{
-						this.title = name + ' | ' + locale.get("appName");
-					}
-					if($_title !== _title && $_title.length > 5 && !/^{(?:\s+)?"/.test($_title)) {
-						el.setAttribute("data-title", $_title);
-						// Отправить сообщение для отображения.
-						this.spawnNotification({icon: icon, favicon: favicon, id: id, name: name, title: $_title});
-					} else {
-						el.setAttribute("data-title", _title);
-					}
-					metainterval = setTimeout(() => this.getMetaData(), 5000);
-				} else {
-					el.setAttribute("data-title", name);
-					this.title = locale.get("appName");
-				}
-			}).on("error", (err) => {
-				this.console.log('err', err);
-				player.isPlaying() ? (
-					this.title = name + ' | ' + locale.get("appName"),
-					metainterval = setTimeout(() => this.getMetaData(), 5000)
-				) : (
-					el.setAttribute("data-title", name),
-					this.title = locale.get("appName")
-				);
-			});
-		});
-*/
 	}
 	// Отправка сообщения для отображения.
 	spawnNotification(data) {
@@ -2015,13 +1946,18 @@ class App extends EventDispatcher {
 		const { icon, favicon, id, name, title, image } = data;
 		const iconPath = path.join(DATA_DIR, `${id}.png`);
 		const imagePath = path.join(DATA_DIR, `${id}_big.png`);
+		const iconUrl = `${this.GLOB_SERVER.URL}/` + (fs.existsSync(path.join(this.DATA_DIR, `${id}.png`)) ? `${id}.png?` : `image_fav.png?`) + (new Date()).getTime();
+		// this.console.log('iconPath', iconPath);
+		// this.console.log('icon', icon);
+		// this.console.log('favicon', favicon);
+		// this.console.log('iconUrl', iconUrl);
 		_this.window.navigator.mediaSession.metadata = new _this.window.MediaMetadata({
 			title: name,
 			artist: title,
 			album: "",
 			artwork: [
 				{
-					src: iconPath,
+					src: iconUrl,
 					type: "image/png",
 					sizes: '180x180',
 				}
@@ -2075,24 +2011,7 @@ class App extends EventDispatcher {
 			_this.console.error(e);
 		}
 	}
-	/*
-	// Вывод оповещения браузера
-	spawnNotification(body, icon, title) {
-		var options = {
-			body: body,
-			icon: icon
-		}
-		spawnNotificationClose();
-		var opt = {
-			type: "image",
-			title: body,
-			message: title,
-			iconUrl: 'favicon.png',
-			imageUrl: icon
-		};
-		notify && chrome.notifications.create('your-radio-webkit', opt, function(){});
-	}
-	*/
+	// Закрываем нотификацию
 	spawnNotificationClose() {
 		chrome.notifications.clear(
 			'your-radio-webkit'

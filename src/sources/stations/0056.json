@@ -1,14 +1,13 @@
 {
-	"1752590414140": {
-		"name": "Радио «Europa Plus - TOP 40»",
-		"stream": "https://europaplus.hostingradio.ru:8014/ep-top256.mp3",
-		"id": 1752590414140,
+	"1797262758361": {
+		"name": "Русский Рок",
+		"stream": "https://rock.amgradio.ru/rusrock.aacp",
+		"id": 1797262758361,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"Радиошоу",
-			"POP",
-			"DANCE"
+			"RUSSIAN",
+			"ROCK"
 		]
 	}
 }

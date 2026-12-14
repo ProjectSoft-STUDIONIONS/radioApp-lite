@@ -1,14 +1,13 @@
 {
-	"1752588911358": {
-		"name": "Радио «Europa Plus - СВЕЖЕЕ»",
-		"stream": "https://epdop.hostingradio.ru:8033/fresh64.aac",
-		"id": 1752588911358,
+	"1752607042854": {
+		"name": "Радио Монте-Карло",
+		"stream": "https://montecarlo.hostingradio.ru/montecarlo96.aacp",
+		"id": 1752607042854,
 		"favicon": false,
 		"image": false,
 		"genre": [
 			"Радиошоу",
-			"POP",
-			"DANCE"
+			"POP"
 		]
 	}
 }

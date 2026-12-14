@@ -1,13 +1,12 @@
 {
-	"1790688818958": {
-		"name": "Зайцев ФМ CLUB",
-		"stream": "https://abs.zaycev.fm/club128k",
-		"id": 1790688818958,
+	"1790766093352": {
+		"name": "Зайцев ФМ Relax",
+		"stream": "https://abs.zaycev.fm/relax128k",
+		"id": 1790766093352,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"CLUB",
-			"DANCE"
+			"RELAX"
 		]
 	}
 }

@@ -1,12 +1,12 @@
 {
-	"1642533631334": {
-		"name": "Радио DFM «DEEP»",
-		"stream": "https://dfm-dfmdeep.hostingradio.ru/dfmdeep96.aacp",
-		"id": 1642533631334,
+	"1642429389890": {
+		"name": "Hunter.FM «80's»",
+		"stream": "https://live.hunter.fm/80s_high",
+		"id": 1642429389890,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"HOUSE"
+			"Эпохи"
 		]
 	}
 }

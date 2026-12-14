@@ -1,10 +1,13 @@
 {
-	"1642503686604": {
-		"name": "Hunter.FM «Pisadinha»",
-		"stream": "https://live.hunter.fm/pisadinha_low",
-		"id": 1642503686604,
+	"1752589693629": {
+		"name": "Радио «Europa Plus - URBAN»",
+		"stream": "https://epdop.hostingradio.ru:8033/ep-urban128.mp3",
+		"id": 1752589693629,
 		"favicon": false,
 		"image": false,
-		"genre": []
+		"genre": [
+			"RAP/URBAN",
+			"Радиошоу"
+		]
 	}
 }

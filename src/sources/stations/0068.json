@@ -1,13 +1,12 @@
 {
-	"1790690209934": {
-		"name": "Зайцев ФМ Шансон",
-		"stream": "https://abs.zaycev.fm/shanson128k",
-		"id": 1790690209934,
+	"1790768860309": {
+		"name": "Зайцев ФМ Rap",
+		"stream": "https://abs.zaycev.fm/rap128k",
+		"id": 1790768860309,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"RUSSIAN",
-			"Шансон"
+			"RAP/URBAN"
 		]
 	}
 }

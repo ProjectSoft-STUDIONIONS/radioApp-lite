@@ -1,12 +1,12 @@
 {
-	"1642532833163": {
+	"1638619038042": {
+		"name": "Дорожное радио",
+		"stream": "http://stream1.hostingradio.ru:8010/15_aac_96",
+		"id": 1638619038042,
 		"favicon": false,
-		"genre": [
-			"DANCE"
-		],
-		"id": 1642532833163,
 		"image": false,
-		"name": "Радио DFM «DANCE HALL»",
-		"stream": "https://dfm-dancehall.hostingradio.ru/dancehall96.aacp"
+		"genre": [
+			"Дорожное"
+		]
 	}
 }

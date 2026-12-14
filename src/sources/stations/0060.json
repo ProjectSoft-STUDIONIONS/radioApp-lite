@@ -1,13 +1,12 @@
 {
-	"1752607042854": {
-		"name": "Радио Монте-Карло",
-		"stream": "https://montecarlo.hostingradio.ru/montecarlo96.aacp",
-		"id": 1752607042854,
+	"1790689078406": {
+		"name": "Зайцев ФМ NewRock",
+		"stream": "https://abs.zaycev.fm/rock128k",
+		"id": 1790689078406,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"Радиошоу",
-			"POP"
+			"ROCK"
 		]
 	}
 }

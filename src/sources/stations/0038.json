@@ -1,12 +1,12 @@
 {
-	"1642429389890": {
-		"name": "Hunter.FM «80's»",
-		"stream": "https://live.hunter.fm/80s_high",
-		"id": 1642429389890,
+	"1642503882212": {
+		"name": "Hunter.FM «Pop»",
+		"stream": "https://live.hunter.fm/pop_low",
+		"id": 1642503882212,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"Эпохи"
+			"POP"
 		]
 	}
 }

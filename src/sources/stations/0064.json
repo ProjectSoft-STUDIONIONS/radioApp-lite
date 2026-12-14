@@ -1,14 +1,12 @@
 {
-	"1790688580485": {
-		"name": "Зайцев ФМ RUS-POP",
-		"stream": "https://abs.zaycev.fm/ruspop128k",
-		"id": 1790688580485,
+	"1790765982360": {
+		"name": "Зайцев ФМ RnB",
+		"stream": "https://abs.zaycev.fm/rnb128k",
+		"id": 1790765982360,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"RUSSIAN",
-			"POP",
-			"DANCE"
+			"RnB"
 		]
 	}
 }

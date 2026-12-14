@@ -1,12 +1,14 @@
 {
-	"1642503882212": {
-		"name": "Hunter.FM «Pop»",
-		"stream": "https://live.hunter.fm/pop_low",
-		"id": 1642503882212,
+	"1752590414140": {
+		"name": "Радио «Europa Plus - TOP 40»",
+		"stream": "https://europaplus.hostingradio.ru:8014/ep-top256.mp3",
+		"id": 1752590414140,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"POP"
+			"Радиошоу",
+			"POP",
+			"DANCE"
 		]
 	}
 }

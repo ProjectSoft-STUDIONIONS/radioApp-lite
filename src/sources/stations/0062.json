@@ -1,10 +1,13 @@
 {
-	"1790842664158": {
-		"name": "Радио SPUTNIK",
-		"stream": "https://icecast-rian.cdnvideo.ru/voicerus",
-		"id": 1790842664158,
+	"1790690209934": {
+		"name": "Зайцев ФМ Шансон",
+		"stream": "https://abs.zaycev.fm/shanson128k",
+		"id": 1790690209934,
 		"favicon": false,
 		"image": false,
-		"genre": []
+		"genre": [
+			"RUSSIAN",
+			"Шансон"
+		]
 	}
 }

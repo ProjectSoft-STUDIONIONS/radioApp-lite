@@ -1,12 +1,12 @@
 {
-	"1642579773679": {
-		"name": "Радио DFM «SLAP BASS»",
-		"stream": "https://dfm-slapbass.hostingradio.ru/slapbass96.aacp",
-		"id": 1642579773679,
+	"1642503624494": {
+		"name": "Hunter.FM «Rock»",
+		"stream": "https://live.hunter.fm/rock_low",
+		"id": 1642503624494,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"BASS"
+			"ROCK"
 		]
 	}
 }

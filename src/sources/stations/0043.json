@@ -1,12 +1,14 @@
 {
-	"1642503624494": {
-		"name": "Hunter.FM «Rock»",
-		"stream": "https://live.hunter.fm/rock_low",
-		"id": 1642503624494,
+	"1752589562063": {
+		"name": "Радио «Europa Plus - Light»",
+		"stream": "https://europaplus.hostingradio.ru:8014/ep-light128.mp3",
+		"id": 1752589562063,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"ROCK"
+			"Радиошоу",
+			"POP",
+			"DANCE"
 		]
 	}
 }

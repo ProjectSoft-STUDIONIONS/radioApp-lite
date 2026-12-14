@@ -1,12 +1,15 @@
 {
-	"1790768860309": {
-		"name": "Зайцев ФМ Rap",
-		"stream": "https://abs.zaycev.fm/rap128k",
-		"id": 1790768860309,
+	"1790769679212": {
+		"name": "Зайцев ФМ Classic",
+		"stream": "https://abs.zaycev.fm/classic128k",
+		"id": 1790769679212,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"RAP/URBAN"
+			"Эпохи",
+			"Сон",
+			"RELAX",
+			"CLASSIC"
 		]
 	}
 }

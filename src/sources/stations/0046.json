@@ -1,10 +1,14 @@
 {
-	"1642503820842": {
-		"name": "Hunter.FM «Sertanejo»",
-		"stream": "https://live.hunter.fm/sertanejo_low",
-		"id": 1642503820842,
+	"1752590210709": {
+		"name": "Радио «Europa Plus - PARTY»",
+		"stream": "https://epdop.hostingradio.ru:8033/epparty128.mp3",
+		"id": 1752590210709,
 		"favicon": false,
 		"image": false,
-		"genre": []
+		"genre": [
+			"Радиошоу",
+			"POP",
+			"DANCE"
+		]
 	}
 }

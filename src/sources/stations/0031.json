@@ -1,12 +1,10 @@
 {
-	"1642579114921": {
-		"name": "Радио DFM «GANGSTA DEEP»",
-		"stream": "https://dfm-gangstadeep.hostingradio.ru/gangstadeep96.aacp",
-		"id": 1642579114921,
+	"1642503398999": {
+		"name": "Hunter.FM «Pop2K»",
+		"stream": "https://live.hunter.fm/pop2k_low",
+		"id": 1642503398999,
 		"favicon": false,
 		"image": false,
-		"genre": [
-			"HOUSE"
-		]
+		"genre": []
 	}
 }

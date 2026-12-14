@@ -1,10 +1,12 @@
 {
-	"1642503308637": {
-		"name": "Hunter.FM «SMASH»",
-		"stream": "https://live.hunter.fm/smash_low",
-		"id": 1642503308637,
+	"1741329362135": {
+		"name": "POP FM Биробиджан",
+		"stream": "https://stream.popfm-bir.ru:1045/stream",
+		"id": 1741329362135,
 		"favicon": false,
 		"image": false,
-		"genre": []
+		"genre": [
+			"POP"
+		]
 	}
 }

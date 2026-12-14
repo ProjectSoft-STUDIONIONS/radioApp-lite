@@ -1,12 +1,10 @@
 {
-	"1642579297359": {
-		"name": "Радио DFM «РУССКИЙ РЕЙВ»",
-		"stream": "https://dfm-russianrave.hostingradio.ru/russianrave96.aacp",
-		"id": 1642579297359,
+	"1642503474804": {
+		"name": "Hunter.FM «Lofi»",
+		"stream": "https://live.hunter.fm/lofi_low",
+		"id": 1642503474804,
 		"favicon": false,
 		"image": false,
-		"genre": [
-			"RUSSIAN"
-		]
+		"genre": []
 	}
 }

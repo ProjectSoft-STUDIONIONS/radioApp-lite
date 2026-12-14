@@ -1,12 +1,13 @@
 {
-	"1752774131026": {
-		"name": "Дальнобой FM",
-		"stream": "https://srv02.gpmradio.ru:8443/stream/personal/aacp/64/1690790",
-		"id": 1752774131026,
+	"1790690028431": {
+		"name": "Зайцев ФМ Disco",
+		"stream": "https://abs.zaycev.fm/disco128k",
+		"id": 1790690028431,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"Дорожное"
+			"DISCO",
+			"DANCE"
 		]
 	}
 }

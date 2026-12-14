@@ -1,12 +1,14 @@
 {
-	"1752566478351": {
-		"name": "Радио 7",
-		"stream": "https://radio7.hostingradio.ru:8040/radio7128.mp3",
-		"id": 1752566478351,
+	"1752606240303": {
+		"name": "Русское радио",
+		"stream": "https://rusradio.hostingradio.ru/rusradio96.aacp",
+		"id": 1752606240303,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"POP"
+			"RUSSIAN",
+			"POP",
+			"DANCE"
 		]
 	}
 }

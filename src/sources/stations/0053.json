@@ -1,13 +1,10 @@
 {
-	"1752589693629": {
-		"name": "Радио «Europa Plus - URBAN»",
-		"stream": "https://epdop.hostingradio.ru:8033/ep-urban128.mp3",
-		"id": 1752589693629,
+	"1790842664158": {
+		"name": "Радио SPUTNIK",
+		"stream": "https://icecast-rian.cdnvideo.ru/voicerus",
+		"id": 1790842664158,
 		"favicon": false,
 		"image": false,
-		"genre": [
-			"RAP/URBAN",
-			"Радиошоу"
-		]
+		"genre": []
 	}
 }

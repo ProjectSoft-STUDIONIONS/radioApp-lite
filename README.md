@@ -154,6 +154,9 @@
 | 🌐‍🎧 | **Радио Монте-Карло** | `https://montecarlo.hostingradio.ru/montecarlo96.aacp` | `Радиошоу`, `POP` |
 | 🌐‍🎧 | **Дальнобой FM** | `https://srv02.gpmradio.ru:8443/stream/personal/aacp/64/1690790` | `Дорожное` |
 | 🌐‍🎧 | **Радио SPUTNIK** | `https://icecast-rian.cdnvideo.ru/voicerus` | --- |
+| 🌐‍🎧 | **РУССКАЯ ВОЛНА** | `https://ruwave.amgradio.ru/ruwave.aacp` | `RUSSIAN` |
+| 🌐‍🎧 | **Хайп FM** | `https://hfm.amgradio.ru/hypefm.aacp` | `RUSSIAN` |
+| 🌐‍🎧 | **Русский Рок** | `https://rock.amgradio.ru/rusrock.aacp` | `RUSSIAN`, `ROCK` |
 | 🌐‍🎧 | **Зайцев ФМ POP** | `https://abs.zaycev.fm/pop128k` | `POP`, `DANCE` |
 | 🌐‍🎧 | **Зайцев ФМ RUS-POP** | `https://abs.zaycev.fm/ruspop128k` | `RUSSIAN`, `POP`, `DANCE` |
 | 🌐‍🎧 | **Зайцев ФМ CLUB** | `https://abs.zaycev.fm/club128k` | `CLUB`, `DANCE` |

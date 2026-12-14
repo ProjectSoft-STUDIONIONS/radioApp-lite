@@ -1,12 +1,15 @@
 {
-	"1790766093352": {
-		"name": "Зайцев ФМ Relax",
-		"stream": "https://abs.zaycev.fm/relax128k",
-		"id": 1790766093352,
+	"1790769320348": {
+		"name": "Зайцев ФМ Love",
+		"stream": "https://abs.zaycev.fm/love128k",
+		"id": 1790769320348,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"RELAX"
+			"Эпохи",
+			"LOVE",
+			"DANCE",
+			"Дорожное"
 		]
 	}
 }

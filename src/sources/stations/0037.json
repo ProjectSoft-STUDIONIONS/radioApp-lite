@@ -1,12 +1,10 @@
 {
-	"1642515985861": {
-		"name": "Ретро FM",
-		"stream": "http://retroserver.streamr.ru:8043/retro64",
-		"id": 1642515985861,
+	"1642503820842": {
+		"name": "Hunter.FM «Sertanejo»",
+		"stream": "https://live.hunter.fm/sertanejo_low",
+		"id": 1642503820842,
 		"favicon": false,
 		"image": false,
-		"genre": [
-			"Эпохи"
-		]
+		"genre": []
 	}
 }

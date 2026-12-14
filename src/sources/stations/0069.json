@@ -1,14 +1,12 @@
 {
-	"1790765820241": {
-		"name": "Зайцев ФМ Rus",
-		"stream": "https://abs.zaycev.fm/rus128k",
-		"id": 1790765820241,
+	"1790769026604": {
+		"name": "Зайцев ФМ Metal",
+		"stream": "https://abs.zaycev.fm/metal128k",
+		"id": 1790769026604,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"RUSSIAN",
-			"POP",
-			"DANCE"
+			"METAL"
 		]
 	}
 }

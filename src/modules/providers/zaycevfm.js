@@ -10,19 +10,22 @@ const adapterFor = (url) => {
 
 	return adapters[urlUtil.parse(url).protocol];
 };
-const emptyResult = () => ({ title: '', artist: '', image: false });
+const emptyResult = () => ({ title: ' ', artist: ' ', image: false });
 // Артист - Песня
 module.exports = {
 	mayUse: url => domainRegx.test(url),
 	getName: 'zaycevfm',
 	getMetaData: (url, sid) => {
 		return new Promise((resolve, reject) => {
+			// reject в скрипте нет.
+			// На ошибки всегда отдаём resolve с пустым результатом -> emptyResult()
 			const match = aliasRegx.exec(url);
 			if(match.length == 2){
 				const link = `https://www.zaycev.fm/api/v1/recent?channel=${match[1]}&limit=1`;
 				const adapter = adapterFor(link);
 				const req = adapter.get(link, (res) => {
 					if (res.statusCode !== 200) {
+						// Ошибка
 						resolve(emptyResult());
 						return;
 					}
@@ -38,13 +41,14 @@ module.exports = {
 								const zlib = require('zlib');
 								finalBuffer = zlib.gunzipSync(buffer);
 							} catch (e) {
+								// Ошибка
 								resolve(emptyResult());
 								return;
 							}
 						}
 						// Далее парсим JSON
-						let title = "",
-							artist = "",
+						let title = " ",
+							artist = " ",
 							image = false;
 						try {
 							let obj = JSON.parse(finalBuffer.toString('utf8'));
@@ -52,7 +56,12 @@ module.exports = {
 							title = track.title.trim();
 							artist = track.artist.trim();
 							image = track.img_orig.trim();
-						} catch(e) { }
+						} catch(e) {
+							// Ошибка
+							resolve(emptyResult());
+							return;
+						}
+						// Удачный результат
 						resolve({
 							title: title,
 							artist: artist,
@@ -61,17 +70,15 @@ module.exports = {
 						return;
 					});
 					res.on('error', e => {
+						// Ошибка
 						resolve(emptyResult());
 						return;
 					});
 				});
 				req.on('error', () => resolve(emptyResult()))
 			} else {
-				resolve({
-					title: "",
-					artist: "",
-					image: false
-				});
+				// Ошибка
+				resolve(emptyResult());
 			}
 		});
 	}

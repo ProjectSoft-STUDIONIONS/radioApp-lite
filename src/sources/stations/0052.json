@@ -1,14 +1,12 @@
 {
-	"1752589562063": {
-		"name": "Радио «Europa Plus - Light»",
-		"stream": "https://europaplus.hostingradio.ru:8014/ep-light128.mp3",
-		"id": 1752589562063,
+	"1752774131026": {
+		"name": "Дальнобой FM",
+		"stream": "https://srv02.gpmradio.ru:8443/stream/personal/aacp/64/1690790",
+		"id": 1752774131026,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"Радиошоу",
-			"POP",
-			"DANCE"
+			"Дорожное"
 		]
 	}
 }

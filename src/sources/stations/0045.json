@@ -1,10 +1,14 @@
 {
-	"1642503758846": {
-		"name": "Hunter.FM «Gospel»",
-		"stream": "https://live.hunter.fm/gospel_low",
-		"id": 1642503758846,
+	"1752590017661": {
+		"name": "Радио «Europa Plus - NEW»",
+		"stream": "https://europaplus.hostingradio.ru:8014/ep-new128.mp3",
+		"id": 1752590017661,
 		"favicon": false,
 		"image": false,
-		"genre": []
+		"genre": [
+			"Радиошоу",
+			"POP",
+			"DANCE"
+		]
 	}
 }

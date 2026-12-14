@@ -1,10 +1,14 @@
 {
-	"1642503474804": {
-		"name": "Hunter.FM «Lofi»",
-		"stream": "https://live.hunter.fm/lofi_low",
-		"id": 1642503474804,
+	"1752588207919": {
+		"name": "Радио «Europa Plus»",
+		"stream": "https://europaplus.hostingradio.ru:8030/ep128",
+		"id": 1752588207919,
 		"favicon": false,
 		"image": false,
-		"genre": []
+		"genre": [
+			"Радиошоу",
+			"POP",
+			"DANCE"
+		]
 	}
 }

@@ -1,13 +1,12 @@
 {
-	"1790766298320": {
-		"name": "Зайцев ФМ K-Pop",
-		"stream": "https://abs.zaycev.fm/kpop128k",
-		"id": 1790766298320,
+	"1790769596364": {
+		"name": "Зайцев ФМ Folk",
+		"stream": "https://abs.zaycev.fm/folk128k",
+		"id": 1790769596364,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"POP",
-			"K-POP"
+			"Эпохи"
 		]
 	}
 }

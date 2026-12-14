@@ -1,12 +1,14 @@
 {
-	"1790689078406": {
-		"name": "Зайцев ФМ NewRock",
-		"stream": "https://abs.zaycev.fm/rock128k",
-		"id": 1790689078406,
+	"1790766139096": {
+		"name": "Зайцев ФМ Зайчата",
+		"stream": "https://abs.zaycev.fm/zaychata128k",
+		"id": 1790766139096,
 		"favicon": false,
 		"image": false,
 		"genre": [
-			"ROCK"
+			"CHILL",
+			"OLDSCHOOL",
+			"DANCE"
 		]
 	}
 }
